@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-20",
+  "updated": "2026-11-22",
   "rule": "Only approved products are listed.",
   "release": {
     "id": "15Nov2026",
@@ -28,10 +28,15 @@
           "format": "A3 portrait · community wall poster",
           "print": "assets/series/ch1/poster-A-r5-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch1/poster-A-ne-r1.jpg",
-            "pdf": "assets/series/ch1/poster-A-ne-r1.pdf"
-          }
+            "version": "r2",
+            "image": "assets/series/ch1/poster-A-ne-r2.jpg",
+            "pdf": "assets/series/ch1/poster-A-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch1 1 Poster A NE - 22Nov2026",
+            "note": "round 1 corrections"
+          },
+          "release_name": "Ch1 1 Poster A EN - 15Nov2026"
         },
         {
           "label": "Option B",
@@ -42,10 +47,15 @@
           "format": "A3 portrait · community wall poster",
           "print": "assets/series/ch1/poster-B-r5-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch1/poster-B-ne-r1.jpg",
-            "pdf": "assets/series/ch1/poster-B-ne-r1.pdf"
-          }
+            "version": "r2",
+            "image": "assets/series/ch1/poster-B-ne-r2.jpg",
+            "pdf": "assets/series/ch1/poster-B-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch1 2 Poster B NE - 22Nov2026",
+            "note": "round 1 corrections"
+          },
+          "release_name": "Ch1 2 Poster B EN - 15Nov2026"
         },
         {
           "label": "Option C",
@@ -56,10 +66,15 @@
           "format": "A3 portrait · community wall poster",
           "print": "assets/series/ch1/poster-C-r5-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch1/poster-C-ne-r1.jpg",
-            "pdf": "assets/series/ch1/poster-C-ne-r1.pdf"
-          }
+            "version": "r2",
+            "image": "assets/series/ch1/poster-C-ne-r2.jpg",
+            "pdf": "assets/series/ch1/poster-C-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch1 3 Poster C NE - 22Nov2026",
+            "note": "round 1 corrections"
+          },
+          "release_name": "Ch1 3 Poster C EN - 15Nov2026"
         }
       ],
       "leaflet": [
@@ -74,15 +89,18 @@
           "print_image": "assets/series/ch1/leaflet-r11-print.jpg",
           "image": "assets/series/ch1/leaflet-r11-online.jpg",
           "ne": {
-            "version": "r2",
-            "pdf": "assets/series/ch1/leaflet-ne-r2.pdf",
-            "print": "assets/series/ch1/leaflet-ne-r2-print.pdf",
-            "online_image": "assets/series/ch1/leaflet-ne-r2-online.jpg",
-            "print_image": "assets/series/ch1/leaflet-ne-r2-print.jpg",
-            "image": "assets/series/ch1/leaflet-ne-r2-online.jpg",
-            "note": "machine translation",
-            "layout_acc": "2026-11-14"
-          }
+            "version": "r3",
+            "image": "assets/series/ch1/leaflet-ne-r3-online.jpg",
+            "online_image": "assets/series/ch1/leaflet-ne-r3-online.jpg",
+            "pdf": "assets/series/ch1/leaflet-ne-r3.pdf",
+            "print": "assets/series/ch1/leaflet-ne-r3-print.pdf",
+            "print_image": "assets/series/ch1/leaflet-ne-r3-print.jpg",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch1 4 Leaflet NE - 22Nov2026",
+            "note": "machine translation · round 1 corrections"
+          },
+          "release_name": "Ch1 4 Leaflet EN - 15Nov2026"
         }
       ],
       "guide": [
@@ -165,10 +183,15 @@
           "format": "A3 portrait · community wall poster",
           "print": "assets/series/ch2/poster-A-r12-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch2/poster-A-ne-r1.jpg",
-            "pdf": "assets/series/ch2/poster-A-ne-r1.pdf"
-          }
+            "version": "r2",
+            "image": "assets/series/ch2/poster-A-ne-r2.jpg",
+            "pdf": "assets/series/ch2/poster-A-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch2 1 Poster A NE - 22Nov2026",
+            "note": "round 1 corrections"
+          },
+          "release_name": "Ch2 1 Poster A EN - 15Nov2026"
         },
         {
           "label": "Option B",
@@ -179,10 +202,15 @@
           "format": "A3 portrait · community wall poster",
           "print": "assets/series/ch2/poster-B-r6-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch2/poster-B-ne-r1.jpg",
-            "pdf": "assets/series/ch2/poster-B-ne-r1.pdf"
-          }
+            "version": "r2",
+            "image": "assets/series/ch2/poster-B-ne-r2.jpg",
+            "pdf": "assets/series/ch2/poster-B-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch2 2 Poster B NE - 22Nov2026",
+            "note": "round 1 corrections"
+          },
+          "release_name": "Ch2 2 Poster B EN - 15Nov2026"
         },
         {
           "label": "Option C",
@@ -193,10 +221,15 @@
           "format": "A3 portrait · community wall poster",
           "print": "assets/series/ch2/poster-C-r6-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch2/poster-C-ne-r1.jpg",
-            "pdf": "assets/series/ch2/poster-C-ne-r1.pdf"
-          }
+            "version": "r2",
+            "image": "assets/series/ch2/poster-C-ne-r2.jpg",
+            "pdf": "assets/series/ch2/poster-C-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch2 3 Poster C NE - 22Nov2026",
+            "note": "round 1 corrections"
+          },
+          "release_name": "Ch2 3 Poster C EN - 15Nov2026"
         }
       ],
       "leaflet": [
@@ -211,15 +244,18 @@
           "print_image": "assets/series/ch2/leaflet-r5-print.jpg",
           "image": "assets/series/ch2/leaflet-r5-online.jpg",
           "ne": {
-            "version": "r2",
-            "pdf": "assets/series/ch2/leaflet-ne-r2.pdf",
-            "print": "assets/series/ch2/leaflet-ne-r2-print.pdf",
-            "online_image": "assets/series/ch2/leaflet-ne-r2-online.jpg",
-            "print_image": "assets/series/ch2/leaflet-ne-r2-print.jpg",
-            "image": "assets/series/ch2/leaflet-ne-r2-online.jpg",
-            "note": "machine translation",
-            "layout_acc": "2026-11-14"
-          }
+            "version": "r3",
+            "image": "assets/series/ch2/leaflet-ne-r3-online.jpg",
+            "online_image": "assets/series/ch2/leaflet-ne-r3-online.jpg",
+            "pdf": "assets/series/ch2/leaflet-ne-r3.pdf",
+            "print": "assets/series/ch2/leaflet-ne-r3-print.pdf",
+            "print_image": "assets/series/ch2/leaflet-ne-r3-print.jpg",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch2 4 Leaflet NE - 22Nov2026",
+            "note": "machine translation · round 1 corrections"
+          },
+          "release_name": "Ch2 4 Leaflet EN - 15Nov2026"
         }
       ],
       "guide": [
@@ -302,10 +338,15 @@
           "format": "A3 portrait · community wall poster",
           "print": "assets/series/ch3/poster-A-r12-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch3/poster-A-ne-r1.jpg",
-            "pdf": "assets/series/ch3/poster-A-ne-r1.pdf"
-          }
+            "version": "r2",
+            "image": "assets/series/ch3/poster-A-ne-r2.jpg",
+            "pdf": "assets/series/ch3/poster-A-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch3 1 Poster A NE - 22Nov2026",
+            "note": "round 1 corrections"
+          },
+          "release_name": "Ch3 1 Poster A EN - 15Nov2026"
         },
         {
           "label": "Option B",
@@ -316,10 +357,15 @@
           "format": "A3 portrait · community wall poster",
           "print": "assets/series/ch3/poster-B-r11-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch3/poster-B-ne-r1.jpg",
-            "pdf": "assets/series/ch3/poster-B-ne-r1.pdf"
-          }
+            "version": "r2",
+            "image": "assets/series/ch3/poster-B-ne-r2.jpg",
+            "pdf": "assets/series/ch3/poster-B-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch3 2 Poster B NE - 22Nov2026",
+            "note": "round 1 corrections"
+          },
+          "release_name": "Ch3 2 Poster B EN - 15Nov2026"
         },
         {
           "label": "Option C",
@@ -330,10 +376,15 @@
           "format": "A3 portrait · community wall poster",
           "print": "assets/series/ch3/poster-C-r9-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch3/poster-C-ne-r1.jpg",
-            "pdf": "assets/series/ch3/poster-C-ne-r1.pdf"
-          }
+            "version": "r2",
+            "image": "assets/series/ch3/poster-C-ne-r2.jpg",
+            "pdf": "assets/series/ch3/poster-C-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch3 3 Poster C NE - 22Nov2026",
+            "note": "round 1 corrections"
+          },
+          "release_name": "Ch3 3 Poster C EN - 15Nov2026"
         }
       ],
       "leaflet": [
@@ -348,15 +399,18 @@
           "print_image": "assets/series/ch3/leaflet-r6-print.jpg",
           "image": "assets/series/ch3/leaflet-r6-online.jpg",
           "ne": {
-            "version": "r1",
-            "pdf": "assets/series/ch3/leaflet-ne-r1.pdf",
-            "print": "assets/series/ch3/leaflet-ne-r1-print.pdf",
-            "online_image": "assets/series/ch3/leaflet-ne-r1-online.jpg",
-            "print_image": "assets/series/ch3/leaflet-ne-r1-print.jpg",
-            "image": "assets/series/ch3/leaflet-ne-r1-online.jpg",
-            "note": "machine translation",
-            "layout_acc": "2026-11-14"
-          }
+            "version": "r2",
+            "image": "assets/series/ch3/leaflet-ne-r2-online.jpg",
+            "online_image": "assets/series/ch3/leaflet-ne-r2-online.jpg",
+            "pdf": "assets/series/ch3/leaflet-ne-r2.pdf",
+            "print": "assets/series/ch3/leaflet-ne-r2-print.pdf",
+            "print_image": "assets/series/ch3/leaflet-ne-r2-print.jpg",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch3 4 Leaflet NE - 22Nov2026",
+            "note": "machine translation · round 1 corrections"
+          },
+          "release_name": "Ch3 4 Leaflet EN - 15Nov2026"
         }
       ],
       "guide": [
@@ -439,10 +493,15 @@
           "format": "A3 portrait · community wall poster",
           "print": "assets/series/ch4/poster-A-r8-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch4/poster-A-ne-r1.jpg",
-            "pdf": "assets/series/ch4/poster-A-ne-r1.pdf"
-          }
+            "version": "r2",
+            "image": "assets/series/ch4/poster-A-ne-r2.jpg",
+            "pdf": "assets/series/ch4/poster-A-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch4 1 Poster A NE - 22Nov2026",
+            "note": "round 1 corrections"
+          },
+          "release_name": "Ch4 1 Poster A EN - 15Nov2026"
         },
         {
           "label": "Option B",
@@ -453,10 +512,15 @@
           "format": "A3 portrait · community wall poster",
           "print": "assets/series/ch4/poster-B-r13-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch4/poster-B-ne-r1.jpg",
-            "pdf": "assets/series/ch4/poster-B-ne-r1.pdf"
-          }
+            "version": "r2",
+            "image": "assets/series/ch4/poster-B-ne-r2.jpg",
+            "pdf": "assets/series/ch4/poster-B-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch4 2 Poster B NE - 22Nov2026",
+            "note": "round 1 corrections"
+          },
+          "release_name": "Ch4 2 Poster B EN - 15Nov2026"
         },
         {
           "label": "Option C",
@@ -467,11 +531,15 @@
           "format": "A3 portrait · community wall poster",
           "print": "assets/series/ch4/poster-C-r16-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch4/poster-C-ne-r1.jpg",
-            "pdf": "assets/series/ch4/poster-C-ne-r1.pdf",
-            "note": "Layout fix pending"
-          }
+            "version": "r2",
+            "image": "assets/series/ch4/poster-C-ne-r2.jpg",
+            "pdf": "assets/series/ch4/poster-C-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch4 3 Poster C NE - 22Nov2026",
+            "note": "Layout fix pending · round 1 corrections"
+          },
+          "release_name": "Ch4 3 Poster C EN - 15Nov2026"
         }
       ],
       "leaflet": [
@@ -486,15 +554,18 @@
           "print_image": "assets/series/ch4/leaflet-r4-print.jpg",
           "image": "assets/series/ch4/leaflet-r4-online.jpg",
           "ne": {
-            "version": "r2",
-            "pdf": "assets/series/ch4/leaflet-ne-r2.pdf",
-            "print": "assets/series/ch4/leaflet-ne-r2-print.pdf",
-            "online_image": "assets/series/ch4/leaflet-ne-r2-online.jpg",
-            "print_image": "assets/series/ch4/leaflet-ne-r2-print.jpg",
-            "image": "assets/series/ch4/leaflet-ne-r2-online.jpg",
-            "note": "machine translation",
-            "layout_acc": "2026-11-14"
-          }
+            "version": "r3",
+            "image": "assets/series/ch4/leaflet-ne-r3-online.jpg",
+            "online_image": "assets/series/ch4/leaflet-ne-r3-online.jpg",
+            "pdf": "assets/series/ch4/leaflet-ne-r3.pdf",
+            "print": "assets/series/ch4/leaflet-ne-r3-print.pdf",
+            "print_image": "assets/series/ch4/leaflet-ne-r3-print.jpg",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch4 4 Leaflet NE - 22Nov2026",
+            "note": "machine translation · round 1 corrections"
+          },
+          "release_name": "Ch4 4 Leaflet EN - 15Nov2026"
         }
       ],
       "guide": [
@@ -578,11 +649,15 @@
           "format": "A3 portrait · community wall poster",
           "print": "assets/series/ch5/poster-A-r8-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch5/poster-A-ne-r1.jpg",
-            "pdf": "assets/series/ch5/poster-A-ne-r1.pdf",
-            "note": "Layout fix pending"
-          }
+            "version": "r2",
+            "image": "assets/series/ch5/poster-A-ne-r2.jpg",
+            "pdf": "assets/series/ch5/poster-A-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch5 1 Poster A NE - 22Nov2026",
+            "note": "Layout fix pending · round 1 corrections"
+          },
+          "release_name": "Ch5 1 Poster A EN - 15Nov2026"
         },
         {
           "label": "Option B",
@@ -593,11 +668,15 @@
           "format": "A3 portrait · community wall poster",
           "print": "assets/series/ch5/poster-B-r10-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch5/poster-B-ne-r1.jpg",
-            "pdf": "assets/series/ch5/poster-B-ne-r1.pdf",
-            "note": "Layout fix pending"
-          }
+            "version": "r2",
+            "image": "assets/series/ch5/poster-B-ne-r2.jpg",
+            "pdf": "assets/series/ch5/poster-B-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch5 2 Poster B NE - 22Nov2026",
+            "note": "Layout fix pending · round 1 corrections"
+          },
+          "release_name": "Ch5 2 Poster B EN - 15Nov2026"
         },
         {
           "label": "Option C",
@@ -608,10 +687,15 @@
           "format": "A3 portrait · community wall poster",
           "print": "assets/series/ch5/poster-C-r10-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch5/poster-C-ne-r1.jpg",
-            "pdf": "assets/series/ch5/poster-C-ne-r1.pdf"
-          }
+            "version": "r2",
+            "image": "assets/series/ch5/poster-C-ne-r2.jpg",
+            "pdf": "assets/series/ch5/poster-C-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch5 3 Poster C NE - 22Nov2026",
+            "note": "round 1 corrections"
+          },
+          "release_name": "Ch5 3 Poster C EN - 15Nov2026"
         }
       ],
       "leaflet": [
@@ -626,15 +710,18 @@
           "print_image": "assets/series/ch5/leaflet-r3-print.jpg",
           "image": "assets/series/ch5/leaflet-r3-online.jpg",
           "ne": {
-            "version": "r1",
-            "pdf": "assets/series/ch5/leaflet-ne-r1.pdf",
-            "print": "assets/series/ch5/leaflet-ne-r1-print.pdf",
-            "online_image": "assets/series/ch5/leaflet-ne-r1-online.jpg",
-            "print_image": "assets/series/ch5/leaflet-ne-r1-print.jpg",
-            "image": "assets/series/ch5/leaflet-ne-r1-online.jpg",
-            "note": "machine translation",
-            "layout_acc": "2026-11-14"
-          }
+            "version": "r2",
+            "image": "assets/series/ch5/leaflet-ne-r2-online.jpg",
+            "online_image": "assets/series/ch5/leaflet-ne-r2-online.jpg",
+            "pdf": "assets/series/ch5/leaflet-ne-r2.pdf",
+            "print": "assets/series/ch5/leaflet-ne-r2-print.pdf",
+            "print_image": "assets/series/ch5/leaflet-ne-r2-print.jpg",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch5 4 Leaflet NE - 22Nov2026",
+            "note": "machine translation · round 1 corrections"
+          },
+          "release_name": "Ch5 4 Leaflet EN - 15Nov2026"
         }
       ],
       "guide": [
@@ -718,10 +805,15 @@
           "note": "Owner-approved design for online review. Not for field distribution.",
           "print": "assets/series/ch6/poster-A-r9-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch6/poster-A-ne-r1.jpg",
-            "pdf": "assets/series/ch6/poster-A-ne-r1.pdf"
-          }
+            "version": "r2",
+            "image": "assets/series/ch6/poster-A-ne-r2.jpg",
+            "pdf": "assets/series/ch6/poster-A-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch6 1 Poster A NE - 22Nov2026",
+            "note": "round 1 corrections"
+          },
+          "release_name": "Ch6 1 Poster A EN - 15Nov2026"
         },
         {
           "label": "Option B",
@@ -733,10 +825,15 @@
           "note": "Owner-approved design for online review. Not for field distribution.",
           "print": "assets/series/ch6/poster-B-r4-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch6/poster-B-ne-r1.jpg",
-            "pdf": "assets/series/ch6/poster-B-ne-r1.pdf"
-          }
+            "version": "r2",
+            "image": "assets/series/ch6/poster-B-ne-r2.jpg",
+            "pdf": "assets/series/ch6/poster-B-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch6 2 Poster B NE - 22Nov2026",
+            "note": "round 1 corrections"
+          },
+          "release_name": "Ch6 2 Poster B EN - 15Nov2026"
         },
         {
           "label": "Option C",
@@ -748,10 +845,15 @@
           "note": "Owner-approved design for online review. Not for field distribution.",
           "print": "assets/series/ch6/poster-C-r7-print.pdf",
           "ne": {
-            "version": "r1",
-            "image": "assets/series/ch6/poster-C-ne-r1.jpg",
-            "pdf": "assets/series/ch6/poster-C-ne-r1.pdf"
-          }
+            "version": "r2",
+            "image": "assets/series/ch6/poster-C-ne-r2.jpg",
+            "pdf": "assets/series/ch6/poster-C-ne-r2.pdf",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch6 3 Poster C NE - 22Nov2026",
+            "note": "round 1 corrections"
+          },
+          "release_name": "Ch6 3 Poster C EN - 15Nov2026"
         }
       ],
       "leaflet": [
@@ -766,15 +868,18 @@
           "print_image": "assets/series/ch6/leaflet-r3-print.jpg",
           "image": "assets/series/ch6/leaflet-r3-online.jpg",
           "ne": {
-            "version": "r1",
-            "pdf": "assets/series/ch6/leaflet-ne-r1.pdf",
-            "print": "assets/series/ch6/leaflet-ne-r1-print.pdf",
-            "online_image": "assets/series/ch6/leaflet-ne-r1-online.jpg",
-            "print_image": "assets/series/ch6/leaflet-ne-r1-print.jpg",
-            "image": "assets/series/ch6/leaflet-ne-r1-online.jpg",
-            "note": "machine translation",
-            "layout_acc": "2026-11-14"
-          }
+            "version": "r2",
+            "image": "assets/series/ch6/leaflet-ne-r2-online.jpg",
+            "online_image": "assets/series/ch6/leaflet-ne-r2-online.jpg",
+            "pdf": "assets/series/ch6/leaflet-ne-r2.pdf",
+            "print": "assets/series/ch6/leaflet-ne-r2-print.pdf",
+            "print_image": "assets/series/ch6/leaflet-ne-r2-print.jpg",
+            "layout_acc": "2026-11-22",
+            "release": "22Nov2026",
+            "release_name": "Ch6 4 Leaflet NE - 22Nov2026",
+            "note": "machine translation · round 1 corrections"
+          },
+          "release_name": "Ch6 4 Leaflet EN - 15Nov2026"
         }
       ],
       "guide": [

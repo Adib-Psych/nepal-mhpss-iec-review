@@ -554,12 +554,14 @@ function productView(c,tab,opt){
     <h3 style="margin:12px 0 4px;font-size:22px">${esc(name)} · Chapter ${c.n}${many?` · ${list.length} approved options`:''}</h3>
     <p class="cap" style="margin:0 0 14px">${many?'The options are shown side by side for comparison. ':''}Select a picture or Preview to see it larger.</p>
     <div class="galrow ${p0.pages?'chapter-reader':''}"><div class="gal n${Math.min(list.length,3)} ${(p0.images||p0.online_image||p0.pages)?'wide':''}">${cards}</div>
-    <div class="galinfo"><dl class="meta"><dt>Release</dt><dd>${p0.release_label||RELEASE_TXT}${p0.release_label?' · chapter screen-review edition':' · file names as in the asset register'}</dd><dt>Format</dt><dd>${esc(p0.format)}</dd><dt>Language</dt><dd>English review copy${list.some(x=>x.ne)?' · Nepali draft translation, language review pending':''}</dd></dl>
+    <div class="galinfo"><dl class="meta"><dt>Release</dt><dd>${p0.release_label||RELEASE_TXT}${p0.release_label?' · chapter screen-review edition':' · file names as in the asset register'}</dd><dt>Format</dt><dd>${esc(p0.format)}</dd><dt>Language</dt><dd>English review copy${list.some(x=>x.ne)?' · Nepali draft translation, language review pending':''}${list.some(x=>x.ne&&x.ne.release)?` · Nepali files of ${REL_TXT(list.find(x=>x.ne&&x.ne.release).ne.release)}`:''}</dd></dl>
       <div><div class="btns"><span class="btn soon">Final Nepali PDF · after proofreading</span></div>
       <div class="btns"><a class="btn" href="#${c.key}/translation">See the translation</a><button class="btn" type="button" data-tofb>Give feedback</button></div></div></div>${fbBlock(c,tab,list)}</div>`;
 }
 function secFiles(chKey,sec,part){const c=S.chapters.find(x=>x.key===chKey);if(!c||!c[sec.product])return [];const m=/options? ([A-C](?:, [A-C])*)/.exec(part||'');return relFiles(c[sec.product],m?m[1].split(', '):null,'ne')}
-function trSource(sec){const ch=TRCH||document.querySelector('.tr-card')?.dataset.ch,f=secFiles(ch,sec);return `Release ${RELEASE_TXT}. English text exactly as in the approved files; Nepali AI-assisted draft developed under human direction, language and MHPSS review pending. Nepali file${f.length>1?'s':''}: ${f.join(', ')}.`}
+function secRelease(chKey,sec){const c=S.chapters.find(x=>x.key===chKey);const p=c&&(c[sec.product]||[]).find(x=>x.ne&&x.ne.release);return p?p.ne.release:''}
+const REL_TXT=id=>{const m=/^(\d{2})([A-Z][a-z]{2})(\d{4})$/.exec(id||'');return m?`${+m[1]} ${{Nov:'November',Dec:'December'}[m[2]]||m[2]} ${m[3]}`:id};
+function trSource(sec){const ch=TRCH||document.querySelector('.tr-card')?.dataset.ch,f=secFiles(ch,sec);const nr=secRelease(ch,sec);return `Release ${RELEASE_TXT}${nr?` (Nepali text: ${REL_TXT(nr)})`:''}. English text exactly as in the approved files; Nepali AI-assisted draft developed under human direction${nr?', with the first native-review corrections (rows marked in green)':''}, language and MHPSS review pending. Nepali file${f.length>1?'s':''}: ${f.join(', ')}.`}
 let TRCH='';
 function trTable(sec,colour,open){
   const P=myChecks();
@@ -568,7 +570,7 @@ function trTable(sec,colour,open){
     const kind=r.type==='safety'?'<span class="kind safety">SAFETY</span>':r.type==='check'?'<span class="kind check">CHECK</span>':'';
     const ne=r.ne?`<td class="ne ${r.changed?'changed':''}" lang="ne">${esc(r.ne)}${r.note?`<span class="sub">${esc(r.note)}</span>`:''}</td>`
                  :`<td class="ne safety"><b>For the human translator</b><span class="sub">Meaning to keep: ${esc(r.note)}</span></td>`;
-    return `<tr class="t-${r.type}" data-row="${esc(r.id)}"><td class="id">${esc(r.id)}<br>${esc(r.part)}${kind}</td><td class="en ${r.changed?'changed':''}">${esc(r.en)}</td>${ne}<td class="pr"><div class="tst"></div><div class="mine">${prCell(r.id,P[r.id])}</div></td></tr>`;
+    return `<tr class="t-${r.type}" data-row="${esc(r.id)}"><td class="id">${esc(r.id)}<br>${esc(r.part)}${kind}</td><td class="en">${esc(r.en)}</td>${ne}<td class="pr"><div class="tst"></div><div class="mine">${prCell(r.id,P[r.id])}</div></td></tr>`;
   }).join('');
   return `<details class="trsec" data-sec="${esc(sec.id)}" data-prod="${esc(sec.product||'')}" data-ver="${esc(sec.version||'')}" ${open?'open':''}>
    <summary style="--c:${colour}"><span class="ttl">${esc(sec.title.split(' · ').slice(-1)[0])}</span><span class="cnt">${sec.rows.length} rows · ${safe} SAFETY${chk?` · ${chk} CHECK`:''} · <b class="done">${done}</b> checked by you</span><span class="team"><span class="tbar"><i style="width:0%"></i></span><span class="tnum">Team progress loading…</span></span></summary>
@@ -651,7 +653,7 @@ function prFind(id){const c=document.querySelector('.tr-card');for(const s of T.
 async function sendProof(tr,verdict){
   const id=tr.dataset.row, f=prFind(id), cell=tr.querySelector('td.pr'), form=tr.nextElementSibling?.classList.contains('prf')?tr.nextElementSibling:null;
   const w=readWho(); if(!w){document.getElementById('whoslot').scrollIntoView({behavior:'smooth',block:'center'});(form?form.querySelector('.fbmsg'):cell).insertAdjacentHTML('beforeend','<span class="fbmsg err" style="display:block">Please enter your name, organisation, email and acknowledgement choice at the top first.</span>');return}
-  const d={kind:'proof',release:RELEASE,file:secFiles(f.ch,f.s,f.r.part).join('; '),chapter:f.ch,product:f.s.product,option:'all',version:f.s.version,row:id,verdict:verdict==='agree'?'change':verdict,name:w.name,org:w.org,email:w.email,credit:w.credit,clientTime:new Date().toISOString()};
+  const d={kind:'proof',release:secRelease(f.ch,f.s)||RELEASE,file:secFiles(f.ch,f.s,f.r.part).join('; '),chapter:f.ch,product:f.s.product,option:'all',version:f.s.version,row:id,verdict:verdict==='agree'?'change':verdict,name:w.name,org:w.org,email:w.email,credit:w.credit,clientTime:new Date().toISOString()};
   if(verdict==='agree'){const st=ST[f.ch]&&ST[f.ch].rows[id]; if(!st||!st.prop) return; d.text=st.prop; d.note='Agrees with the proposed correction';}
   if(verdict==='change'){const t=form.querySelector('textarea').value.trim(), n=form.querySelector('input').value.trim(), m=form.querySelector('.fbmsg');
     if(!t||t===f.r.ne){m.textContent='Please type the corrected Nepali (it is the same as the draft).';m.className='fbmsg err';return}
@@ -693,9 +695,10 @@ let RELEASE='15Nov2026';   // release in use; file names match the files in the 
 function dlName(href){const m=/series\/ch(\d)\/(poster-([ABC])|leaflet|guide)(-ne)?-[rv]\d+(-print)?\.pdf$/.exec(href||'');if(!m)return '';
   const k=m[3]?{A:1,B:2,C:3}[m[3]]:(m[2]==='leaflet'?4:5), prod=m[3]?'Poster '+m[3]:(m[2]==='leaflet'?'Leaflet':'Health Talk Guide');
   const master=!!m[5]||(!!m[4]&&!!m[3]);   // print file, or the Nepali poster (single file) = the file in the chapter folder
-  return `Ch${m[1]} ${k} ${prod} ${m[4]?'NE':'EN'}${master?'':' online'} - ${RELEASE}.pdf`}
+  return `Ch${m[1]} ${k} ${prod} ${m[4]?'NE':'EN'}${master?'':' online'} - ${REL_BY_FILE[href]||RELEASE}.pdf`}
+const REL_BY_FILE={};   // Nepali drafts with their own release date (22 Nov 2026: round 1 corrections), filled from data/series.json
 let RELEASE_TXT='15 November 2026';
-function relFile(p,ne){if(p&&p.release_name)return ne?p.ne.release_name:p.release_name;const h=ne?((p&&p.ne&&(p.ne.print||p.ne.pdf))||''):((p&&(p.print||p.pdf))||'');return (dlName(h)||'').replace(/\.pdf$/,'')}
+function relFile(p,ne){if(ne&&p&&p.ne&&p.ne.release_name)return p.ne.release_name;if(!ne&&p&&p.release_name)return p.release_name;const h=ne?((p&&p.ne&&(p.ne.print||p.ne.pdf))||''):((p&&(p.print||p.pdf))||'');return (dlName(h)||'').replace(/\.pdf$/,'')}
 function relFiles(list,letters,both){const L=letters&&letters.length?letters:null;const out=[];list.filter(x=>!L||L.includes(letter(x))).forEach(x=>{if(both!=='ne')out.push(relFile(x));if(both!=='en'&&x.ne)out.push(relFile(x,true))});return out.filter(Boolean)}
 function nameDownloads(root){(root||document).querySelectorAll('a[download]').forEach(a=>{const n=dlName(a.getAttribute('href'));if(n)a.setAttribute('download',n)})}
 function noDownloads(){
@@ -897,7 +900,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-gate]');if
   document.documentElement.classList.add('entered');scrollTo(0,0);
   if(k==='proof'&&!/translation$/.test(location.hash))location.hash='#ch1/translation';});
 Promise.all([fetch('data/series.json').then(r=>r.json()),fetch('data/translation.json').then(r=>r.json()).catch(()=>null),fetch('data/cast.json').then(r=>r.json()).catch(()=>null)])
- .then(([s,t,k])=>{S=s;T=t;CASTDATA=k;if(s.release){RELEASE=s.release.id;RELEASE_TXT=s.release.label}addEventListener('hashchange',render);render();})
+ .then(([s,t,k])=>{S=s;T=t;CASTDATA=k;if(s.release){RELEASE=s.release.id;RELEASE_TXT=s.release.label}s.chapters.forEach(c=>['poster','leaflet'].forEach(k=>(c[k]||[]).forEach(p=>{if(p.ne&&p.ne.release)[p.ne.pdf,p.ne.print].forEach(h=>{if(h)REL_BY_FILE[h]=p.ne.release})})));addEventListener('hashchange',render);render();})
  .catch(()=>{document.getElementById('main').innerHTML='<div class="placeholder"><h3>The page could not load its content.</h3><p>Please refresh, or open it from the published address.</p></div>'});
 const dlg=document.getElementById('dlg'),$=id=>document.getElementById(id);
 let G=[],gi=0;

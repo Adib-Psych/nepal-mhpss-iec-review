@@ -1,14 +1,14 @@
 {
  "file": "IEC Text Register EN-NE 14Nov2026 (posters, leaflets, Health Talk Guides)",
- "date": "2026-11-14",
+ "date": "2026-11-22",
  "release": "15Nov2026",
- "status": "Nepali AI-assisted drafts, developed under human direction, for language review: posters (13 Nov 2026), leaflets (14 Nov 2026) and Health Talk Guides (14 Nov 2026). No row is reviewed by a native speaker yet; review SAFETY rows first. Back-translations (posters and leaflets only) are machine-made, as a meaning aid only.",
+ "status": "Nepali AI-assisted drafts, developed under human direction, for language review: posters (13 Nov 2026), leaflets (14 Nov 2026) and Health Talk Guides (14 Nov 2026). A first native reviewer checked the Chapter 1 poster and leaflet rows (round 1); rows updated from that review on 22 Nov 2026 are shown in green, including the same sentences in Chapters 2–6, which still need the reviewer's agreement. Review SAFETY rows first. Back-translations (posters and leaflets only) are machine-made, as a meaning aid only.",
  "chapters": {
   "ch1": [
    {
     "id": "C1P",
     "title": "Chapter 1 · You are not alone · Poster A3",
-    "source": "Approved English posters (options A, B and C as shown on this site) · Nepali machine draft r1 of 13 Nov 2026 (poster message bank), language and MHPSS review pending; every row needs a native reviewer",
+    "source": "Approved English posters (options A, B and C as shown on this site) · Nepali machine draft of 13 Nov 2026 (poster message bank) with the first native-review corrections of 22 Nov 2026 (Nepali posters r2), language and MHPSS review pending; every row needs a native reviewer",
     "shared": "",
     "rows": [
      {
@@ -165,30 +165,30 @@
       "id": "C1P-16",
       "part": "Poster options A, B, C",
       "en": "Feelings getting worse, not going away, or making daily life hard? Talk to a health worker. You do not have to wait.",
-      "ne": "के तपाईंका भावना झन् गाह्रा हुँदैछन्, हटिरहेका छैनन्, वा दैनिक जीवन कठिन बनाइरहेका छन्? स्वास्थ्यकर्मीसँग कुरा गर्नुहोस् । तपाईंले पर्खनुपर्दैन ।",
+      "ne": "के तपाईलाई भावना झन् गाह्रो बनाउनदै गएकाछन्, कठिन भावना सहजै हटिरहेका छैनन्, वा भावनाले दैनिक जीवन कठिन बनाइरहेका छन्? सहयोगकालागि तपाईंले पर्खनुपर्दैन । नजिकको स्वास्थ्यकर्मीसँग चाडै कुरा गर्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are your feelings becoming more difficult, not going away, or making daily life difficult? Talk to a health worker. You do not have to wait.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026 from the first native review. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "IEC-MSG-C1A3BC1B3672"
      },
      {
       "id": "C1P-17",
       "part": "Poster options A, B, C",
       "en": "Get help now",
-      "ne": "अहिले नै सहयोग लिनुहोस्",
+      "ne": "तत्कालै सहयोग लिनुहोस्",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Get help right now.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026 from the first native review. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "IEC-MSG-704B7BE9E3FC"
      },
      {
       "id": "C1P-18",
       "part": "Poster options A, B, C",
       "en": "In danger, or thinking of harming yourself? Get help now. Ask a health worker or responder, and ask someone you trust to stay with you.",
-      "ne": "के तपाईं खतरामा हुनुहुन्छ, वा आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? अहिले नै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने मानिसलाई तपाईंसँगै बस्न भन्नुहोस् ।",
+      "ne": "के तपाईं कुनै जोखिममा हुनुहुन्छ, वा तपाईलाई आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? तत्कालै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीसंग सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने व्यक्तिहरूलाई आफुसँगै बस्न भन्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are you in danger, or having thoughts of harming yourself? Get help right now. Ask a health worker or rescue worker for help, and ask someone you trust to stay with you.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026 from the first native review. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "IEC-MSG-41928BD13C8E"
      },
      {
@@ -245,9 +245,9 @@
     "product": "poster",
     "version": "A/B/C",
     "files": [
-     "Ch1 1 Poster A NE - 15Nov2026",
-     "Ch1 2 Poster B NE - 15Nov2026",
-     "Ch1 3 Poster C NE - 15Nov2026"
+     "Ch1 1 Poster A NE - 22Nov2026",
+     "Ch1 2 Poster B NE - 22Nov2026",
+     "Ch1 3 Poster C NE - 22Nov2026"
     ],
     "files_en": [
      "Ch1 1 Poster A EN - 15Nov2026",
@@ -258,7 +258,7 @@
    {
     "id": "C1L",
     "title": "Chapter 1 · You are not alone · Leaflet A4 tri-fold",
-    "source": "Approved English leaflet r11 (exact text of the online and print versions) · Nepali machine draft r2, 14 Nov 2026, language and MHPSS review pending; every row needs a native reviewer",
+    "source": "Approved English leaflet r11 (exact text of the online and print versions) · Nepali machine draft of 14 Nov 2026 (leaflet message bank) with the first native-review corrections of 22 Nov 2026, language and MHPSS review pending; every row needs a native reviewer",
     "shared": "",
     "rows": [
      {
@@ -355,10 +355,10 @@
       "id": "C1L-10",
       "part": "Leaflet text",
       "en": "If there is still danger, follow local warnings. Stay away from unsafe places and damaged buildings.",
-      "ne": "अझै खतरा छ भने स्थानीय चेतावनी पालना गर्नुहोस् । असुरक्षित ठाउँ र क्षतिग्रस्त भवनबाट टाढा रहनुहोस् ।",
+      "ne": "यदि त्याहा अझै जोखिम छ भने स्थानीय चेतावनी पालना गर्नुहोस् । असुरक्षित ठाउँ र क्षतिग्रस्त भवनबाट टाढा रहनुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): If danger remains, follow local warnings. Stay far from unsafe places and damaged buildings.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026 from the first native review. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-51BAE6136C"
      },
      {
@@ -455,10 +455,10 @@
       "id": "C1L-20",
       "part": "Leaflet text",
       "en": "If you take medicine from a doctor, do not stop it without asking a health worker.",
-      "ne": "डाक्टरले दिएको औषधि खाँदै हुनुहुन्छ भने, स्वास्थ्यकर्मीलाई नसोधी नछाड्नुहोस् ।",
+      "ne": "यदि तपाई डाक्टरले दिएको औषधि खाँदै हुनुहुन्छ भने, स्वास्थ्यकर्मीलाई नसोधी नछाड्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): If you are taking medicine a doctor gave, do not stop without asking a health worker.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026 from the first native review. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-A0E483A004"
      },
      {
@@ -485,10 +485,10 @@
       "id": "C1L-23",
       "part": "Leaflet text",
       "en": "Drinking alcohol or using drugs to forget or to sleep",
-      "ne": "बिर्सन वा निदाउन रक्सी पिउने वा लागूपदार्थ प्रयोग गर्ने",
+      "ne": "बिर्सनकालागि वा निदाउनकालागि रक्सी पिउने वा लागूपदार्थ प्रयोग गर्ने",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Drinking alcohol or using drugs to forget or to fall asleep",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026 from the first native review. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-451258CF72"
      },
      {
@@ -515,10 +515,10 @@
       "id": "C1L-26",
       "part": "Leaflet text",
       "en": "Working all day without any rest",
-      "ne": "कुनै आराम नगरी दिनभर काम गरिरहने",
+      "ne": "कुनैपनि प्रकारको आराम नगरी दिनभर काम गरिरहने",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Working all day without taking any rest",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026 from the first native review. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-C82A432B12"
      },
      {
@@ -625,30 +625,30 @@
       "id": "C1L-37",
       "part": "Leaflet text",
       "en": "Feelings getting worse, not going away, or making daily life hard? Talk to a health worker. You do not have to wait.",
-      "ne": "के तपाईंका भावना झन् गाह्रा हुँदैछन्, हटिरहेका छैनन्, वा दैनिक जीवन कठिन बनाइरहेका छन्? स्वास्थ्यकर्मीसँग कुरा गर्नुहोस् । तपाईंले पर्खनुपर्दैन ।",
+      "ne": "के तपाईंका भावना झन् गाह्रा बनाईरहेकाछन्, अप्ठ्यारा भावनाहरु हटिरहेका छैनन्, वा भावनाहरूले दैनिक जीवन कठिन बनाइरहेका छन्? नजिकको स्वास्थ्यकर्मीसँग कुरा गर्नुहोस् । तपाईंले आवश्यक सहयोगकालागि पर्खनुपर्दैन ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are your feelings becoming more difficult, not going away, or making daily life difficult? Talk to a health worker. You do not have to wait.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026 from the first native review; two words that ran together in the reviewer's text were separated (reviewer confirmation pending). The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-C1A3BC1B36"
      },
      {
       "id": "C1L-38",
       "part": "Leaflet text",
       "en": "Get help now",
-      "ne": "अहिले नै सहयोग लिनुहोस्",
+      "ne": "तत्कालै सहयोग लिनुहोस्",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Get help right now.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026 from the first native review. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-704B7BE9E3"
      },
      {
       "id": "C1L-39",
       "part": "Leaflet text",
       "en": "In danger, or thinking of harming yourself? Get help now. Ask a health worker or responder, and ask someone you trust to stay with you.",
-      "ne": "के तपाईं खतरामा हुनुहुन्छ, वा आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? अहिले नै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने मानिसलाई तपाईंसँगै बस्न भन्नुहोस् ।",
+      "ne": "के तपाईं जोखिममा हुनुहुन्छ, वा तपाईलाई आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? तत्कालै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने व्यक्तिलाई आफुसँगै बस्न भन्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are you in danger, or having thoughts of harming yourself? Get help right now. Ask a health worker or rescue worker for help, and ask someone you trust to stay with you.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026 from the first native review. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-41928BD13C"
      },
      {
@@ -715,7 +715,7 @@
     "product": "leaflet",
     "version": "r11",
     "files": [
-     "Ch1 4 Leaflet NE - 15Nov2026"
+     "Ch1 4 Leaflet NE - 22Nov2026"
     ],
     "files_en": [
      "Ch1 4 Leaflet EN - 15Nov2026"
@@ -2522,7 +2522,7 @@
    {
     "id": "C2P",
     "title": "Chapter 2 · Difficult nights · Poster A3",
-    "source": "Approved English posters (options A, B and C as shown on this site) · Nepali machine draft r1 of 13 Nov 2026 (poster message bank), language and MHPSS review pending; every row needs a native reviewer",
+    "source": "Approved English posters (options A, B and C as shown on this site) · Nepali machine draft of 13 Nov 2026 (poster message bank) with the first native-review corrections of 22 Nov 2026 (Nepali posters r2), language and MHPSS review pending; every row needs a native reviewer",
     "shared": "",
     "rows": [
      {
@@ -2629,30 +2629,30 @@
       "id": "C2P-11",
       "part": "Poster options A, B, C",
       "en": "Feelings getting worse, not going away, or making daily life hard? Talk to a health worker. You do not have to wait.",
-      "ne": "के तपाईंका भावना झन् गाह्रा हुँदैछन्, हटिरहेका छैनन्, वा दैनिक जीवन कठिन बनाइरहेका छन्? स्वास्थ्यकर्मीसँग कुरा गर्नुहोस् । तपाईंले पर्खनुपर्दैन ।",
+      "ne": "के तपाईलाई भावना झन् गाह्रो बनाउनदै गएकाछन्, कठिन भावना सहजै हटिरहेका छैनन्, वा भावनाले दैनिक जीवन कठिन बनाइरहेका छन्? सहयोगकालागि तपाईंले पर्खनुपर्दैन । नजिकको स्वास्थ्यकर्मीसँग चाडै कुरा गर्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are your feelings becoming more difficult, not going away, or making daily life difficult? Talk to a health worker. You do not have to wait.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "IEC-MSG-C1A3BC1B3672"
      },
      {
       "id": "C2P-12",
       "part": "Poster options A, B, C",
       "en": "Get help now",
-      "ne": "अहिले नै सहयोग लिनुहोस्",
+      "ne": "तत्कालै सहयोग लिनुहोस्",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Get help right now.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "IEC-MSG-704B7BE9E3FC"
      },
      {
       "id": "C2P-13",
       "part": "Poster options A, B, C",
       "en": "In danger, or thinking of harming yourself? Get help now. Ask a health worker or responder, and ask someone you trust to stay with you.",
-      "ne": "के तपाईं खतरामा हुनुहुन्छ, वा आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? अहिले नै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने मानिसलाई तपाईंसँगै बस्न भन्नुहोस् ।",
+      "ne": "के तपाईं कुनै जोखिममा हुनुहुन्छ, वा तपाईलाई आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? तत्कालै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीसंग सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने व्यक्तिहरूलाई आफुसँगै बस्न भन्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are you in danger, or having thoughts of harming yourself? Get help right now. Ask a health worker or rescue worker for help, and ask someone you trust to stay with you.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "IEC-MSG-41928BD13C8E"
      },
      {
@@ -2709,9 +2709,9 @@
     "product": "poster",
     "version": "A/B/C",
     "files": [
-     "Ch2 1 Poster A NE - 15Nov2026",
-     "Ch2 2 Poster B NE - 15Nov2026",
-     "Ch2 3 Poster C NE - 15Nov2026"
+     "Ch2 1 Poster A NE - 22Nov2026",
+     "Ch2 2 Poster B NE - 22Nov2026",
+     "Ch2 3 Poster C NE - 22Nov2026"
     ],
     "files_en": [
      "Ch2 1 Poster A EN - 15Nov2026",
@@ -2722,7 +2722,7 @@
    {
     "id": "C2L",
     "title": "Chapter 2 · Difficult nights · Leaflet A4 tri-fold",
-    "source": "Approved English leaflet r5 (exact text of the online and print versions) · Nepali machine draft r2, 14 Nov 2026, language and MHPSS review pending; every row needs a native reviewer",
+    "source": "Approved English leaflet r5 (exact text of the online and print versions) · Nepali machine draft of 14 Nov 2026 (leaflet message bank) with the first native-review corrections of 22 Nov 2026, language and MHPSS review pending; every row needs a native reviewer",
     "shared": "",
     "rows": [
      {
@@ -2909,10 +2909,10 @@
       "id": "C2L-19",
       "part": "Leaflet text",
       "en": "If you take medicine from a doctor, do not stop it without asking a health worker.",
-      "ne": "डाक्टरले दिएको औषधि खाँदै हुनुहुन्छ भने, स्वास्थ्यकर्मीलाई नसोधी नछाड्नुहोस् ।",
+      "ne": "यदि तपाई डाक्टरले दिएको औषधि खाँदै हुनुहुन्छ भने, स्वास्थ्यकर्मीलाई नसोधी नछाड्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): If you are taking medicine a doctor gave, do not stop without asking a health worker.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-A0E483A004"
      },
      {
@@ -2959,10 +2959,10 @@
       "id": "C2L-24",
       "part": "Leaflet text",
       "en": "If there is still danger, follow local warnings. Stay away from unsafe places and damaged buildings.",
-      "ne": "अझै खतरा छ भने स्थानीय चेतावनी पालना गर्नुहोस् । असुरक्षित ठाउँ र क्षतिग्रस्त भवनबाट टाढा रहनुहोस् ।",
+      "ne": "यदि त्याहा अझै जोखिम छ भने स्थानीय चेतावनी पालना गर्नुहोस् । असुरक्षित ठाउँ र क्षतिग्रस्त भवनबाट टाढा रहनुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): If danger remains, follow local warnings. Stay far from unsafe places and damaged buildings.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-51BAE6136C"
      },
      {
@@ -3079,30 +3079,30 @@
       "id": "C2L-36",
       "part": "Leaflet text",
       "en": "Feelings getting worse, not going away, or making daily life hard? Talk to a health worker. You do not have to wait.",
-      "ne": "के तपाईंका भावना झन् गाह्रा हुँदैछन्, हटिरहेका छैनन्, वा दैनिक जीवन कठिन बनाइरहेका छन्? स्वास्थ्यकर्मीसँग कुरा गर्नुहोस् । तपाईंले पर्खनुपर्दैन ।",
+      "ne": "के तपाईंका भावना झन् गाह्रा बनाईरहेकाछन्, अप्ठ्यारा भावनाहरु हटिरहेका छैनन्, वा भावनाहरूले दैनिक जीवन कठिन बनाइरहेका छन्? नजिकको स्वास्थ्यकर्मीसँग कुरा गर्नुहोस् । तपाईंले आवश्यक सहयोगकालागि पर्खनुपर्दैन ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are your feelings becoming more difficult, not going away, or making daily life difficult? Talk to a health worker. You do not have to wait.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-C1A3BC1B36"
      },
      {
       "id": "C2L-37",
       "part": "Leaflet text",
       "en": "Get help now",
-      "ne": "अहिले नै सहयोग लिनुहोस्",
+      "ne": "तत्कालै सहयोग लिनुहोस्",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Get help right now.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-704B7BE9E3"
      },
      {
       "id": "C2L-38",
       "part": "Leaflet text",
       "en": "In danger, or thinking of harming yourself? Get help now. Ask a health worker or responder, and ask someone you trust to stay with you.",
-      "ne": "के तपाईं खतरामा हुनुहुन्छ, वा आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? अहिले नै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने मानिसलाई तपाईंसँगै बस्न भन्नुहोस् ।",
+      "ne": "के तपाईं जोखिममा हुनुहुन्छ, वा तपाईलाई आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? तत्कालै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने व्यक्तिलाई आफुसँगै बस्न भन्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are you in danger, or having thoughts of harming yourself? Get help right now. Ask a health worker or rescue worker for help, and ask someone you trust to stay with you.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-41928BD13C"
      },
      {
@@ -3169,7 +3169,7 @@
     "product": "leaflet",
     "version": "r5",
     "files": [
-     "Ch2 4 Leaflet NE - 15Nov2026"
+     "Ch2 4 Leaflet NE - 22Nov2026"
     ],
     "files_en": [
      "Ch2 4 Leaflet EN - 15Nov2026"
@@ -4956,7 +4956,7 @@
    {
     "id": "C3P",
     "title": "Chapter 3 · There is no right way to grieve · Poster A3",
-    "source": "Approved English posters (options A, B and C as shown on this site) · Nepali machine draft r1 of 13 Nov 2026 (poster message bank), language and MHPSS review pending; every row needs a native reviewer",
+    "source": "Approved English posters (options A, B and C as shown on this site) · Nepali machine draft of 13 Nov 2026 (poster message bank) with the first native-review corrections of 22 Nov 2026 (Nepali posters r2), language and MHPSS review pending; every row needs a native reviewer",
     "shared": "",
     "rows": [
      {
@@ -5153,20 +5153,20 @@
       "id": "C3P-20",
       "part": "Poster options A, B, C",
       "en": "Get help now",
-      "ne": "अहिले नै सहयोग लिनुहोस्",
+      "ne": "तत्कालै सहयोग लिनुहोस्",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Get help right now.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "IEC-MSG-704B7BE9E3FC"
      },
      {
       "id": "C3P-21",
       "part": "Poster options A, B, C",
       "en": "In danger, or thinking of harming yourself? Get help now. Ask a health worker or responder, and ask someone you trust to stay with you.",
-      "ne": "के तपाईं खतरामा हुनुहुन्छ, वा आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? अहिले नै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने मानिसलाई तपाईंसँगै बस्न भन्नुहोस् ।",
+      "ne": "के तपाईं कुनै जोखिममा हुनुहुन्छ, वा तपाईलाई आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? तत्कालै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीसंग सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने व्यक्तिहरूलाई आफुसँगै बस्न भन्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are you in danger, or having thoughts of harming yourself? Get help right now. Ask a health worker or rescue worker for help, and ask someone you trust to stay with you.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "IEC-MSG-41928BD13C8E"
      },
      {
@@ -5223,9 +5223,9 @@
     "product": "poster",
     "version": "A/B/C",
     "files": [
-     "Ch3 1 Poster A NE - 15Nov2026",
-     "Ch3 2 Poster B NE - 15Nov2026",
-     "Ch3 3 Poster C NE - 15Nov2026"
+     "Ch3 1 Poster A NE - 22Nov2026",
+     "Ch3 2 Poster B NE - 22Nov2026",
+     "Ch3 3 Poster C NE - 22Nov2026"
     ],
     "files_en": [
      "Ch3 1 Poster A EN - 15Nov2026",
@@ -5236,7 +5236,7 @@
    {
     "id": "C3L",
     "title": "Chapter 3 · There is no right way to grieve · Leaflet A4 tri-fold",
-    "source": "Approved English leaflet r6 (exact text of the online and print versions) · Nepali machine draft r1, 14 Nov 2026, language and MHPSS review pending; every row needs a native reviewer",
+    "source": "Approved English leaflet r6 (exact text of the online and print versions) · Nepali machine draft of 14 Nov 2026 (leaflet message bank) with the first native-review corrections of 22 Nov 2026, language and MHPSS review pending; every row needs a native reviewer",
     "shared": "",
     "rows": [
      {
@@ -5563,20 +5563,20 @@
       "id": "C3L-33",
       "part": "Leaflet text",
       "en": "Get help now",
-      "ne": "अहिले नै सहयोग लिनुहोस्",
+      "ne": "तत्कालै सहयोग लिनुहोस्",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Get help right now.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-704B7BE9E3"
      },
      {
       "id": "C3L-34",
       "part": "Leaflet text",
       "en": "In danger, or thinking of harming yourself? Get help now. Ask a health worker or responder, and ask someone you trust to stay with you.",
-      "ne": "के तपाईं खतरामा हुनुहुन्छ, वा आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? अहिले नै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने मानिसलाई तपाईंसँगै बस्न भन्नुहोस् ।",
+      "ne": "के तपाईं जोखिममा हुनुहुन्छ, वा तपाईलाई आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? तत्कालै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने व्यक्तिलाई आफुसँगै बस्न भन्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are you in danger, or having thoughts of harming yourself? Get help right now. Ask a health worker or rescue worker for help, and ask someone you trust to stay with you.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-41928BD13C"
      },
      {
@@ -5643,7 +5643,7 @@
     "product": "leaflet",
     "version": "r6",
     "files": [
-     "Ch3 4 Leaflet NE - 15Nov2026"
+     "Ch3 4 Leaflet NE - 22Nov2026"
     ],
     "files_en": [
      "Ch3 4 Leaflet EN - 15Nov2026"
@@ -7620,7 +7620,7 @@
    {
     "id": "C4P",
     "title": "Chapter 4 · Children react too · Poster A3",
-    "source": "Approved English posters (options A, B and C as shown on this site) · Nepali machine draft r1 of 13 Nov 2026 (poster message bank), language and MHPSS review pending; every row needs a native reviewer",
+    "source": "Approved English posters (options A, B and C as shown on this site) · Nepali machine draft of 13 Nov 2026 (poster message bank) with the first native-review corrections of 22 Nov 2026 (Nepali posters r2), language and MHPSS review pending; every row needs a native reviewer",
     "shared": "",
     "rows": [
      {
@@ -7787,10 +7787,10 @@
       "id": "C4P-17",
       "part": "Poster options A, B, C",
       "en": "Get help now",
-      "ne": "अहिले नै सहयोग लिनुहोस्",
+      "ne": "तत्कालै सहयोग लिनुहोस्",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Get help right now.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "IEC-MSG-704B7BE9E3FC"
      },
      {
@@ -7807,10 +7807,10 @@
       "id": "C4P-19",
       "part": "Poster options A, B, C",
       "en": "In danger, or thinking of harming yourself? Get help now. Ask a health worker or responder, and ask someone you trust to stay with you.",
-      "ne": "के तपाईं खतरामा हुनुहुन्छ, वा आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? अहिले नै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने मानिसलाई तपाईंसँगै बस्न भन्नुहोस् ।",
+      "ne": "के तपाईं कुनै जोखिममा हुनुहुन्छ, वा तपाईलाई आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? तत्कालै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीसंग सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने व्यक्तिहरूलाई आफुसँगै बस्न भन्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are you in danger, or having thoughts of harming yourself? Get help right now. Ask a health worker or rescue worker for help, and ask someone you trust to stay with you.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "IEC-MSG-41928BD13C8E"
      },
      {
@@ -7867,9 +7867,9 @@
     "product": "poster",
     "version": "A/B/C",
     "files": [
-     "Ch4 1 Poster A NE - 15Nov2026",
-     "Ch4 2 Poster B NE - 15Nov2026",
-     "Ch4 3 Poster C NE - 15Nov2026"
+     "Ch4 1 Poster A NE - 22Nov2026",
+     "Ch4 2 Poster B NE - 22Nov2026",
+     "Ch4 3 Poster C NE - 22Nov2026"
     ],
     "files_en": [
      "Ch4 1 Poster A EN - 15Nov2026",
@@ -7880,7 +7880,7 @@
    {
     "id": "C4L",
     "title": "Chapter 4 · Children react too · Leaflet A4 tri-fold",
-    "source": "Approved English leaflet r4 (exact text of the online and print versions) · Nepali machine draft r2, 14 Nov 2026, language and MHPSS review pending; every row needs a native reviewer",
+    "source": "Approved English leaflet r4 (exact text of the online and print versions) · Nepali machine draft of 14 Nov 2026 (leaflet message bank) with the first native-review corrections of 22 Nov 2026, language and MHPSS review pending; every row needs a native reviewer",
     "shared": "",
     "rows": [
      {
@@ -8227,20 +8227,20 @@
       "id": "C4L-35",
       "part": "Leaflet text",
       "en": "Get help now",
-      "ne": "अहिले नै सहयोग लिनुहोस्",
+      "ne": "तत्कालै सहयोग लिनुहोस्",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Get help right now.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-704B7BE9E3"
      },
      {
       "id": "C4L-36",
       "part": "Leaflet text",
       "en": "In danger, or thinking of harming yourself? Get help now. Ask a health worker or responder, and ask someone you trust to stay with you.",
-      "ne": "के तपाईं खतरामा हुनुहुन्छ, वा आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? अहिले नै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने मानिसलाई तपाईंसँगै बस्न भन्नुहोस् ।",
+      "ne": "के तपाईं जोखिममा हुनुहुन्छ, वा तपाईलाई आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? तत्कालै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने व्यक्तिलाई आफुसँगै बस्न भन्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are you in danger, or having thoughts of harming yourself? Get help right now. Ask a health worker or rescue worker for help, and ask someone you trust to stay with you.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-41928BD13C"
      },
      {
@@ -8307,7 +8307,7 @@
     "product": "leaflet",
     "version": "r4",
     "files": [
-     "Ch4 4 Leaflet NE - 15Nov2026"
+     "Ch4 4 Leaflet NE - 22Nov2026"
     ],
     "files_en": [
      "Ch4 4 Leaflet EN - 15Nov2026"
@@ -10254,7 +10254,7 @@
    {
     "id": "C5P",
     "title": "Chapter 5 · Every family's next step is different · Poster A3",
-    "source": "Approved English posters (options A, B and C as shown on this site) · Nepali machine draft r1 of 13 Nov 2026 (poster message bank), language and MHPSS review pending; every row needs a native reviewer",
+    "source": "Approved English posters (options A, B and C as shown on this site) · Nepali machine draft of 13 Nov 2026 (poster message bank) with the first native-review corrections of 22 Nov 2026 (Nepali posters r2), language and MHPSS review pending; every row needs a native reviewer",
     "shared": "",
     "rows": [
      {
@@ -10411,30 +10411,30 @@
       "id": "C5P-16",
       "part": "Poster options A, B, C",
       "en": "Feelings getting worse, not going away, or making daily life hard? Talk to a health worker. You do not have to wait.",
-      "ne": "के तपाईंका भावना झन् गाह्रा हुँदैछन्, हटिरहेका छैनन्, वा दैनिक जीवन कठिन बनाइरहेका छन्? स्वास्थ्यकर्मीसँग कुरा गर्नुहोस् । तपाईंले पर्खनुपर्दैन ।",
+      "ne": "के तपाईलाई भावना झन् गाह्रो बनाउनदै गएकाछन्, कठिन भावना सहजै हटिरहेका छैनन्, वा भावनाले दैनिक जीवन कठिन बनाइरहेका छन्? सहयोगकालागि तपाईंले पर्खनुपर्दैन । नजिकको स्वास्थ्यकर्मीसँग चाडै कुरा गर्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are your feelings becoming more difficult, not going away, or making daily life difficult? Talk to a health worker. You do not have to wait.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "IEC-MSG-C1A3BC1B3672"
      },
      {
       "id": "C5P-17",
       "part": "Poster options A, B, C",
       "en": "Get help now",
-      "ne": "अहिले नै सहयोग लिनुहोस्",
+      "ne": "तत्कालै सहयोग लिनुहोस्",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Get help right now.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "IEC-MSG-704B7BE9E3FC"
      },
      {
       "id": "C5P-18",
       "part": "Poster options A, B, C",
       "en": "In danger, or thinking of harming yourself? Get help now. Ask a health worker or responder, and ask someone you trust to stay with you.",
-      "ne": "के तपाईं खतरामा हुनुहुन्छ, वा आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? अहिले नै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने मानिसलाई तपाईंसँगै बस्न भन्नुहोस् ।",
+      "ne": "के तपाईं कुनै जोखिममा हुनुहुन्छ, वा तपाईलाई आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? तत्कालै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीसंग सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने व्यक्तिहरूलाई आफुसँगै बस्न भन्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are you in danger, or having thoughts of harming yourself? Get help right now. Ask a health worker or rescue worker for help, and ask someone you trust to stay with you.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "IEC-MSG-41928BD13C8E"
      },
      {
@@ -10491,9 +10491,9 @@
     "product": "poster",
     "version": "A/B/C",
     "files": [
-     "Ch5 1 Poster A NE - 15Nov2026",
-     "Ch5 2 Poster B NE - 15Nov2026",
-     "Ch5 3 Poster C NE - 15Nov2026"
+     "Ch5 1 Poster A NE - 22Nov2026",
+     "Ch5 2 Poster B NE - 22Nov2026",
+     "Ch5 3 Poster C NE - 22Nov2026"
     ],
     "files_en": [
      "Ch5 1 Poster A EN - 15Nov2026",
@@ -10504,7 +10504,7 @@
    {
     "id": "C5L",
     "title": "Chapter 5 · Every family's next step is different · Leaflet A4 tri-fold",
-    "source": "Approved English leaflet r3 (exact text of the online and print versions) · Nepali machine draft r1, 14 Nov 2026, language and MHPSS review pending; every row needs a native reviewer",
+    "source": "Approved English leaflet r3 (exact text of the online and print versions) · Nepali machine draft of 14 Nov 2026 (leaflet message bank) with the first native-review corrections of 22 Nov 2026, language and MHPSS review pending; every row needs a native reviewer",
     "shared": "",
     "rows": [
      {
@@ -10751,30 +10751,30 @@
       "id": "C5L-25",
       "part": "Leaflet text",
       "en": "Feelings getting worse, not going away, or making daily life hard? Talk to a health worker. You do not have to wait.",
-      "ne": "के तपाईंका भावना झन् गाह्रा हुँदैछन्, हटिरहेका छैनन्, वा दैनिक जीवन कठिन बनाइरहेका छन्? स्वास्थ्यकर्मीसँग कुरा गर्नुहोस् । तपाईंले पर्खनुपर्दैन ।",
+      "ne": "के तपाईंका भावना झन् गाह्रा बनाईरहेकाछन्, अप्ठ्यारा भावनाहरु हटिरहेका छैनन्, वा भावनाहरूले दैनिक जीवन कठिन बनाइरहेका छन्? नजिकको स्वास्थ्यकर्मीसँग कुरा गर्नुहोस् । तपाईंले आवश्यक सहयोगकालागि पर्खनुपर्दैन ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are your feelings becoming more difficult, not going away, or making daily life difficult? Talk to a health worker. You do not have to wait.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-C1A3BC1B36"
      },
      {
       "id": "C5L-26",
       "part": "Leaflet text",
       "en": "Get help now",
-      "ne": "अहिले नै सहयोग लिनुहोस्",
+      "ne": "तत्कालै सहयोग लिनुहोस्",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Get help right now.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-704B7BE9E3"
      },
      {
       "id": "C5L-27",
       "part": "Leaflet text",
       "en": "In danger, or thinking of harming yourself? Get help now. Ask a health worker or responder, and ask someone you trust to stay with you.",
-      "ne": "के तपाईं खतरामा हुनुहुन्छ, वा आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? अहिले नै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने मानिसलाई तपाईंसँगै बस्न भन्नुहोस् ।",
+      "ne": "के तपाईं जोखिममा हुनुहुन्छ, वा तपाईलाई आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? तत्कालै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने व्यक्तिलाई आफुसँगै बस्न भन्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are you in danger, or having thoughts of harming yourself? Get help right now. Ask a health worker or rescue worker for help, and ask someone you trust to stay with you.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-41928BD13C"
      },
      {
@@ -10861,7 +10861,7 @@
     "product": "leaflet",
     "version": "r3",
     "files": [
-     "Ch5 4 Leaflet NE - 15Nov2026"
+     "Ch5 4 Leaflet NE - 22Nov2026"
     ],
     "files_en": [
      "Ch5 4 Leaflet EN - 15Nov2026"
@@ -12768,7 +12768,7 @@
    {
     "id": "C6P",
     "title": "Chapter 6 · Looking after yourself is part of looking after others · Poster A3",
-    "source": "Approved English posters (options A, B and C as shown on this site) · Nepali machine draft r1 of 13 Nov 2026 (poster message bank), language and MHPSS review pending; every row needs a native reviewer",
+    "source": "Approved English posters (options A, B and C as shown on this site) · Nepali machine draft of 13 Nov 2026 (poster message bank) with the first native-review corrections of 22 Nov 2026 (Nepali posters r2), language and MHPSS review pending; every row needs a native reviewer",
     "shared": "",
     "rows": [
      {
@@ -12905,20 +12905,20 @@
       "id": "C6P-14",
       "part": "Poster options A, B, C",
       "en": "Get help now",
-      "ne": "अहिले नै सहयोग लिनुहोस्",
+      "ne": "तत्कालै सहयोग लिनुहोस्",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Get help right now.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "IEC-MSG-704B7BE9E3FC"
      },
      {
       "id": "C6P-15",
       "part": "Poster options A, B, C",
       "en": "In danger, or thinking of harming yourself? Get help now. Ask a health worker or responder, and ask someone you trust to stay with you.",
-      "ne": "के तपाईं खतरामा हुनुहुन्छ, वा आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? अहिले नै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने मानिसलाई तपाईंसँगै बस्न भन्नुहोस् ।",
+      "ne": "के तपाईं कुनै जोखिममा हुनुहुन्छ, वा तपाईलाई आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? तत्कालै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीसंग सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने व्यक्तिहरूलाई आफुसँगै बस्न भन्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are you in danger, or having thoughts of harming yourself? Get help right now. Ask a health worker or rescue worker for help, and ask someone you trust to stay with you.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "IEC-MSG-41928BD13C8E"
      },
      {
@@ -12975,9 +12975,9 @@
     "product": "poster",
     "version": "A/B/C",
     "files": [
-     "Ch6 1 Poster A NE - 15Nov2026",
-     "Ch6 2 Poster B NE - 15Nov2026",
-     "Ch6 3 Poster C NE - 15Nov2026"
+     "Ch6 1 Poster A NE - 22Nov2026",
+     "Ch6 2 Poster B NE - 22Nov2026",
+     "Ch6 3 Poster C NE - 22Nov2026"
     ],
     "files_en": [
      "Ch6 1 Poster A EN - 15Nov2026",
@@ -12988,7 +12988,7 @@
    {
     "id": "C6L",
     "title": "Chapter 6 · Looking after yourself is part of looking after others · Leaflet A4 tri-fold",
-    "source": "Approved English leaflet r3 (exact text of the online and print versions) · Nepali machine draft r1, 14 Nov 2026, language and MHPSS review pending; every row needs a native reviewer",
+    "source": "Approved English leaflet r3 (exact text of the online and print versions) · Nepali machine draft of 14 Nov 2026 (leaflet message bank) with the first native-review corrections of 22 Nov 2026, language and MHPSS review pending; every row needs a native reviewer",
     "shared": "",
     "rows": [
      {
@@ -13295,20 +13295,20 @@
       "id": "C6L-31",
       "part": "Leaflet text",
       "en": "Get help now",
-      "ne": "अहिले नै सहयोग लिनुहोस्",
+      "ne": "तत्कालै सहयोग लिनुहोस्",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Get help right now.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-704B7BE9E3"
      },
      {
       "id": "C6L-32",
       "part": "Leaflet text",
       "en": "In danger, or thinking of harming yourself? Get help now. Ask a health worker or responder, and ask someone you trust to stay with you.",
-      "ne": "के तपाईं खतरामा हुनुहुन्छ, वा आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? अहिले नै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने मानिसलाई तपाईंसँगै बस्न भन्नुहोस् ।",
+      "ne": "के तपाईं जोखिममा हुनुहुन्छ, वा तपाईलाई आफूलाई हानि पुर्‍याउने सोच आइरहेको छ? तत्कालै सहयोग लिनुहोस् । स्वास्थ्यकर्मी वा उद्धारकर्मीलाई सहयोग माग्नुहोस्, र आफूले विश्वास गर्ने व्यक्तिलाई आफुसँगै बस्न भन्नुहोस् ।",
       "type": "safety",
-      "note": "SAFETY row, machine draft: review first. Back-translation (machine): Are you in danger, or having thoughts of harming yourself? Get help right now. Ask a health worker or rescue worker for help, and ask someone you trust to stay with you.",
-      "changed": false,
+      "note": "SAFETY row: review first. Updated 22 Nov 2026: wording from the first native review of the same sentence in Chapter 1, carried over; reviewer agreement pending. The earlier machine back-translation is withdrawn for this row.",
+      "changed": true,
       "message_id": "LFT-MSG-41928BD13C"
      },
      {
@@ -13375,7 +13375,7 @@
     "product": "leaflet",
     "version": "r3",
     "files": [
-     "Ch6 4 Leaflet NE - 15Nov2026"
+     "Ch6 4 Leaflet NE - 22Nov2026"
     ],
     "files_en": [
      "Ch6 4 Leaflet EN - 15Nov2026"
