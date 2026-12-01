@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Final decision · After the Flood · Nepali proofreading</title>
+<style>
+:root{--ink:#263e42;--muted:#5b6b75;--line:#d4dee3;--teal:#006996;--soft:#e3f0f5;--safe:#b3261e;--ok:#2a7340}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#f8f7f2}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{color:var(--teal);font-size:26px;margin:0 0 6px}
+h2{color:var(--teal);font-size:20px;margin:28px 0 8px}
+.lead{margin:0 0 14px;color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.note{background:var(--soft);color:#0b4f6c;border-radius:10px;padding:10px 14px;font-size:15px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.who label,.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);min-width:0}
+input[type=text],input[type=email],textarea{font:inherit;font-size:16px;padding:9px 10px;border:1px solid #b9c7cf;border-radius:8px;width:100%;background:#fff;color:inherit}
+textarea{min-height:70px;resize:vertical}
+.row h3{margin:0 0 6px;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;background:#eef2f4;color:var(--muted)}
+.tag.safety{background:#fbe4df;color:var(--safe)}
+.tag.check{background:#fff1d6;color:#8a5a00}
+.tag.final{background:#e2f2e6;color:var(--ok)}
+.en{color:var(--muted);margin:0 0 10px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
+.opt:hover{border-color:#8fb3c4}
+.opt input{margin-top:5px;flex:0 0 auto;width:18px;height:18px}
+.opt .t{font-size:18px;line-height:1.6}
+.opt .by{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:9px;padding:10px 18px;background:var(--teal);color:#fff;cursor:pointer}
+.btn[disabled]{opacity:.5;cursor:default}
+.msg{font-size:14px;margin-left:10px}
+.msg.err{color:var(--safe)} .msg.ok{color:var(--ok)}
+.done .t{font-size:18px}
+.empty{color:var(--muted)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 0}
+@media (max-width:700px){.who{grid-template-columns:1fr}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Final decision · Nepali rows where reviewers differ</h1>
+<p class="lead">After the Flood · IEC review · for the designated Nepali clinical reviewer (CMC-Nepal)</p>
+<div class="note">This page lists only the rows where the proofreaders proposed different Nepali, or where one reviewer proposed a change and another marked the current text as correct. For each row, choose the version that becomes final, or write the final Nepali yourself. Your choice closes the row on the review page. Rows already decided are shown at the end of each chapter.</div>
+
+<div class="card" id="whocard">
+  <div class="who">
+    <label>Your name<input type="text" id="w-name" maxlength="120" autocomplete="name"></label>
+    <label>Organisation<input type="text" id="w-org" maxlength="160" value="CMC-Nepal"></label>
+    <label>Email<input type="email" id="w-email" maxlength="200" autocomplete="email"></label>
+  </div>
+  <p class="empty" style="margin:8px 0 0;font-size:13px">Decisions count only from the email registered for the final review. This page remembers your details on this device.</p>
+</div>
+
+<div id="list"><p class="empty">Loading the rows…</p></div>
+</main>
+<script src="proof-status.js"></script>
+<script>
+const FB={pid:'mhpss-nepal-iec-review',key:'AIzaSyBN-sh64hOZeQClPi8Z8k-fXcVfBs2pxFQ'};
+const PROD={poster:'Poster',leaflet:'Leaflet',guide:'Health Talk Guide'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let T=null, ST={}, ROWS={};
+const who=LS.get('iec-final-who')||{};
+['name','org','email'].forEach(k=>{if(who[k])document.getElementById('w-'+k).value=who[k]});
+function readWho(){
+  const w={name:document.getElementById('w-name').value.trim(),org:document.getElementById('w-org').value.trim(),email:document.getElementById('w-email').value.trim()};
+  if(!w.name||!w.org||!/.+@.+\..+/.test(w.email)) return null;
+  LS.set('iec-final-who',w); return w;
+}
+async function loadStatus(ch){
+  try{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/status/${ch}?key=${FB.key}`,{cache:'no-store'});
+    if(!r.ok) return null; const d=await r.json(); return JSON.parse(d.fields.json.stringValue);}catch(e){return null}
+}
+function rowCard(ch,sec,r,o){
+  const tag=r.type==='safety'?'<span class="tag safety">SAFETY</span>':r.type==='check'?'<span class="tag check">CHECK</span>':'';
+  if(o.final){
+    return `<div class="card row done"><h3>${esc(r.id)} ${tag}<span class="tag final">Final</span><span class="tag">${esc(PROD[sec.product])}</span></h3>
+      <p class="en">${esc(r.en)}</p><div class="t" lang="ne">${esc(o.prop||r.ne)}</div>
+      <p class="empty" style="font-size:13px;margin:6px 0 0">Decided by ${esc(o.finalBy||'the clinical reviewer')}${o.prop?'':' · current text kept'}</p></div>`;
+  }
+  const name=`pick-${r.id}`;
+  const okBy=(o.okBy||[]).length?` · marked correct by ${esc(o.okBy.join(', '))}`:'';
+  let opts=`<label class="opt"><input type="radio" name="${name}" value="keep"><span><span class="t" lang="ne">${esc(r.ne)}</span><span class="by">Current text${okBy}</span></span></label>`;
+  (o.alts||[]).forEach((a,i)=>{opts+=`<label class="opt"><input type="radio" name="${name}" value="alt${i}" data-text="${esc(a.t)}"><span><span class="t" lang="ne">${esc(a.t)}</span><span class="by">Proposed by ${esc((a.by||[]).join(', ')||'a reviewer')}</span></span></label>`});
+  opts+=`<label class="opt"><input type="radio" name="${name}" value="own"><span style="flex:1"><span class="by" style="margin:0 0 6px">Write the final Nepali</span><textarea lang="ne" data-own></textarea></span></label>`;
+  return `<div class="card row" data-row="${esc(r.id)}" data-ch="${ch}" data-prod="${esc(sec.product)}" data-ver="${esc(sec.version||'')}" data-file="${esc((sec.files||[]).join('; '))}">
+    <h3>${esc(r.id)} ${tag}<span class="tag">${esc(PROD[sec.product])}</span></h3>
+    <p class="en">${esc(r.en)}</p>${opts}
+    <label class="f" style="margin-top:6px">Note (optional)<input type="text" data-note maxlength="900"></label>
+    <div class="bar"><button class="btn" data-save>Save as final</button><span class="msg"></span></div></div>`;
+}
+async function render(){
+  const L=document.getElementById('list');
+  try{T=await (await fetch('data/translation.json',{cache:'no-store'})).json();}catch(e){L.innerHTML='<p class="msg err">The text list could not be loaded. Please check your connection and reload.</p>';return}
+  let html='', open=0;
+  for(const ch of Object.keys(T.chapters)){
+    const st=await loadStatus(ch)||{}; ST[ch]=st; const R=st.rows||{};
+    const items=[], closed=[];
+    for(const sec of T.chapters[ch]) for(const r of sec.rows){
+      ROWS[r.id]={ch,sec,r};
+      const o=R[r.id]; if(!o) continue;
+      if(o.final) closed.push(rowCard(ch,sec,r,o));
+      else if(o.s==='decide') items.push({safe:r.type!=='general',h:rowCard(ch,sec,r,o)});
+    }
+    if(!items.length&&!closed.length) continue;
+    items.sort((a,b)=>(b.safe?1:0)-(a.safe?1:0)); open+=items.length;
+    html+=`<h2>Chapter ${esc(ch.replace('ch',''))} · ${items.length} to decide${closed.length?` · ${closed.length} decided`:''}</h2>`+items.map(x=>x.h).join('')+closed.join('');
+  }
+  L.innerHTML=html||'<p class="empty">No rows need a decision at the moment.</p>';
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-save]'); if(!b) return;
+  const card=b.closest('.row'), msg=card.querySelector('.msg'), say=(t,c)=>{msg.textContent=t;msg.className='msg '+c};
+  const w=readWho(); if(!w){document.getElementById('whocard').scrollIntoView({behavior:'smooth'});return say('Please enter your name, organisation and email at the top first.','err')}
+  const pick=card.querySelector('input[type=radio]:checked'); if(!pick) return say('Please choose one version.','err');
+  const {r}=ROWS[card.dataset.row];
+  let verdict='choose', text='';
+  if(pick.value==='keep'){verdict='keep';text=r.ne}
+  else if(pick.value==='own'){verdict='own';text=card.querySelector('[data-own]').value.trim(); if(!text) return say('Please write the final Nepali.','err')}
+  else text=pick.dataset.text;
+  const d={kind:'final',release:T.release||'',file:card.dataset.file,chapter:card.dataset.ch,product:card.dataset.prod,option:'all',version:card.dataset.ver,row:card.dataset.row,verdict,text,name:w.name,org:w.org,email:w.email,credit:'name',clientTime:new Date().toISOString()};
+  const note=card.querySelector('[data-note]').value.trim(); if(note) d.note=note;
+  const fields={}; for(const k in d) fields[k]={stringValue:String(d[k])};
+  b.disabled=true; say('Saving…','');
+  try{
+    const res=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/feedback?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});
+    if(!res.ok) throw new Error(res.status);
+    say('Saved as final. The review page shows it within about 5 minutes.','ok');
+    card.querySelectorAll('input,textarea').forEach(x=>x.disabled=true);
+  }catch(err){b.disabled=false;say('Sorry, this could not be saved. Please check your connection and try again.','err')}
+});
+render();
+</script>
+</body>
+</html>

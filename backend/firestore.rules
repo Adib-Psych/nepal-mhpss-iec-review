@@ -7,7 +7,7 @@ service cloud.firestore {
       allow create: if
         request.resource.data.keys().hasOnly(['kind','chapter','product','option','version','text','name','org','email','clientTime','row','verdict','note','credit','release','file'])
         && request.resource.data.keys().hasAll(['kind','chapter','product','option','name','org','email'])
-        && request.resource.data.kind in ['vote','comment','proof']
+        && request.resource.data.kind in ['vote','comment','proof','final']
         && request.resource.data.chapter in ['ch1','ch2','ch3','ch4','ch5','ch6']
         && request.resource.data.product in ['poster','leaflet','guide']
         && request.resource.data.option in ['A','B','C','all']
@@ -24,7 +24,7 @@ service cloud.firestore {
         && (!('clientTime' in request.resource.data) || (request.resource.data.clientTime is string && request.resource.data.clientTime.size() <= 40))
         && (request.resource.data.kind != 'vote' || (request.resource.data.option in ['A','B','C'] && request.resource.data.product == 'poster' && !('text' in request.resource.data)))
         && (request.resource.data.kind != 'comment' || (request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 3000))
-        && (request.resource.data.kind == 'proof' || (!('row' in request.resource.data) && !('verdict' in request.resource.data) && !('note' in request.resource.data)))
+        && (request.resource.data.kind in ['proof','final'] || (!('row' in request.resource.data) && !('verdict' in request.resource.data) && !('note' in request.resource.data)))
         // Proofreading: one check per text row (row ID as on the Translation tab); 'change' carries the corrected Nepali.
         && (request.resource.data.kind != 'proof' || (
               request.resource.data.option == 'all'
@@ -32,6 +32,13 @@ service cloud.firestore {
               && request.resource.data.verdict in ['ok','change']
               && (request.resource.data.verdict != 'ok' || !('text' in request.resource.data))
               && (request.resource.data.verdict != 'change' || (request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 3000))
+              && (!('note' in request.resource.data) || (request.resource.data.note is string && request.resource.data.note.size() <= 1000))))
+        // Final decision (1 Dec 2026): the designated clinical reviewer chooses the final Nepali where reviewers differ.
+        && (request.resource.data.kind != 'final' || (
+              request.resource.data.option == 'all'
+              && request.resource.data.row is string && request.resource.data.row.matches('^C[1-6][PLG]-[0-9]{2,3}$')
+              && request.resource.data.verdict in ['keep','choose','own']
+              && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 3000
               && (!('note' in request.resource.data) || (request.resource.data.note is string && request.resource.data.note.size() <= 1000))));
       allow read, update, delete: if false;
     }
