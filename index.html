@@ -609,9 +609,11 @@ function checkPanel(){
     <li><b>If you are unsure,</b> suggest your wording and explain in the note rather than guess.</li></ol></div>
    <p class="small">Use these Nepali terms so the whole series speaks one language. Technical terms (trauma, PTSD, symptom, disorder, burnout) appear only in the Health Talk Guides, explained in each guide's word key.</p>${words}</details>`;
 }
+const PARTNER={ch1:'CMC-Nepal',ch2:'KOSHISH',ch3:'NACP',ch4:'CWIN Nepal',ch5:'KOSHISH',ch6:'KOSHISH'}; // proofreading allocation, 26 Nov 2026
 function translation(c){
   const secs=(T&&T.chapters[c.key])||[];
   const head=`<div class="tr-head"><div><span class="status wait">Nepali drafts · proofreading open</span><h3 style="font-size:22px;margin:12px 0 4px">Translation & proofreading · Chapter ${c.n}</h3>
+    <p class="prpartner" style="margin:8px 0 6px;padding:8px 12px;border-radius:8px;background:#e3f0f5;color:#0b4f6c;font-weight:600">You are checking <u>Chapter ${c.n}</u>. Proofreading partner for this chapter: ${PARTNER[c.key]||'to be confirmed'}. If your organisation was asked to check another chapter, open that chapter first.</p>
     <p style="margin:0">Every English and Nepali text of this chapter's approved poster, leaflet and Health Talk Guide, row by row.</p></div></div>`;
   if(!secs.length) return `<div class="card">${head}<div class="placeholder" style="margin-top:16px"><h3>No approved product yet</h3><p>The translation appears here once a product of this chapter is approved.</p></div></div>`;
   const flow=`<div class="tstrip"><span class="tl">How the Nepali was made</span><ol>
@@ -762,7 +764,7 @@ function fbBlock(c,tab,list){
     <div id="whoslot">${whoHtml()}</div>
     <div class="fbgrid" style="${poll?'':'grid-template-columns:1fr'}">${pollBox}
      <div class="fbbox"><h4>Comments</h4><p>What works, what should change, and anything that may be unclear or unsuitable for communities.</p>${about}
-      <label class="f">Your comment<textarea id="c-text" maxlength="3000"></textarea></label>
+      <label class="f">Your comment<textarea id="c-text" oninput="(function(t){var n=t.value.length,m=document.getElementById('c-count');if(m)m.textContent=n>2900?n+' characters: long comments are sent in parts, nothing is cut off.':n+' characters'})(this)"></textarea></label><span id="c-count" class="small" style="display:block;margin-top:4px"></span>
       <div style="margin-top:10px"><button class="btn primary" type="button" data-send="comment">Send comment</button></div><div class="fbmsg" id="m-comment" role="status"></div></div>
     </div></div></section>`;
 }
@@ -772,19 +774,16 @@ function readWho(){
   if(!w.name||!w.org||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(w.email)||!CREDIT[w.credit]) return null;
   WHO=w;LS.set('iec-reviewer',w);document.getElementById('whoslot').innerHTML=whoHtml();refreshMine();return w;
 }
+function splitText(t,max){const out=[];let rest=t;while(rest.length>max){let cut=rest.lastIndexOf('\n',max);if(cut<max*0.5)cut=rest.lastIndexOf(' ',max);if(cut<max*0.5)cut=max;out.push(rest.slice(0,cut).trim());rest=rest.slice(cut).trim()}if(rest)out.push(rest);return out}
 async function sendFb(kind,btn){
   const sec=document.getElementById('fb'),msg=document.getElementById('m-'+kind),say=(t,c)=>{msg.textContent=t;msg.className='fbmsg '+c};
   const w=readWho(); if(!w) return say('Please enter your name, organisation, a valid email and your acknowledgement choice first.','err');
   const d={kind,release:sec.dataset.tab==='guide'?'20Nov2026':RELEASE,chapter:sec.dataset.ch,product:sec.dataset.tab,name:w.name,org:w.org,email:w.email,credit:w.credit,clientTime:new Date().toISOString()};
   if(kind==='vote'){const r=sec.querySelector('input[name=poll]:checked'); if(!r) return say('Please choose one option.','err'); d.option=r.value; d.version=r.dataset.v; d.file=r.dataset.f;}
   else{const t=document.getElementById('c-text').value.trim(); if(!t) return say('Please write your comment first.','err'); d.text=t; d.option=document.getElementById('c-about')?.value||'all'; d.version=sec.dataset.ver; d.file=d.option==='all'?sec.dataset.files:(sec.querySelector(`input[name=poll][value="${d.option}"]`)?.dataset.f||relFiles(S.chapters.find(x=>x.key===sec.dataset.ch)[sec.dataset.tab],[d.option]).join('; '));}
-  const fields={}; for(const k in d) fields[k]={stringValue:String(d[k])};
-  btn.disabled=true; say('Sending…','');
-  try{
-    const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/feedback?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});
-    if(!r.ok) throw new Error(r.status);
+  const parts=kind==='comment'?splitText(d.text,2900):[null];   btn.disabled=true; say('Sending…','');   try{     for(let pi=0;pi<parts.length;pi++){ if(parts[pi]!==null) d.text=(parts.length>1?`[Part ${pi+1} of ${parts.length}] `:'')+parts[pi];       const fields={}; for(const k in d) fields[k]={stringValue:String(d[k])};       const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/feedback?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});       if(!r.ok) throw new Error(r.status); }
     if(kind==='vote'){LS.set(`iec-vote-${d.chapter}-${d.product}`,d.option);say(`Thank you. Your choice is recorded: Option ${d.option}.`,'ok')}
-    else{document.getElementById('c-text').value='';say('Thank you. Your comment has been sent to the review team.','ok')}
+    else{document.getElementById('c-text').value='';var cc=document.getElementById('c-count');if(cc)cc.textContent='';say(parts.length>1?`Thank you. Your comment has been sent in ${parts.length} parts to the review team.`:'Thank you. Your comment has been sent to the review team.','ok')}
   }catch(e){say('Sorry, this could not be sent. Please check your connection and try again.','err')}
   btn.disabled=false;
 }
