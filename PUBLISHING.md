@@ -68,6 +68,7 @@ On 12 November 2026, after viewing the comparison, Adib approved all three Chapt
 - Every product page has a feedback section: reviewers enter their name, organisation and email once, then send comments. Poster pages with more than one approved option also carry a poll (one preferred option per reviewer; the latest choice counts).
 - Entries are stored in the review team's database (collection `feedback`). The page can only add entries; it cannot read, change or delete them, so votes and comments are never shown to other reviewers. The rules in force are kept in `backend/firestore.rules`.
 - The poll and the comment box appear automatically from `data/series.json`; adding an approved product needs no extra step.
+- Proofreading progress (5 Dec 2026): each section and the chapter summary show **Checked X of Y** (rows with at least one review) and **Done Z** (rows complete under the review rules), read from the `status` documents. When the status cannot be read, the page says so instead of showing an empty bar. "Checked by you" is kept in the reviewer's browser and is labelled "on this device". `tests/indicator_check.py` locks this; run it after any change to the translation tab.
 
 The pages from the October 2026 consultation were removed on 14 Nov 2026; they remain in the repository history.
 

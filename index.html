@@ -127,7 +127,8 @@ ol.steps .mbar{display:inline-block;width:70px;height:8px;padding:0!important;ba
 .tl .fn,.fn{font-size:12.5px;color:var(--muted,#5b6b75);font-variant-numeric:tabular-nums}.fn.ne{display:block;margin:-4px 0 6px}
 .tr-card.hidedone tr[data-st=done]{display:none}
 details.trsec summary .team{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex:1 1 220px;justify-content:flex-end}
-.tbar{display:inline-block;width:120px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.tbar i{display:block;height:100%;background:var(--ok)}
+.tbar{position:relative;display:inline-block;width:120px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.tbar b{position:absolute;left:0;top:0;bottom:0;width:0;background:#a9cfe6}.tbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ok)}
+.chsum{margin:10px 0 2px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#f6fafc;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.chsum .tbar{width:180px;height:10px}.chsum b.k{font-weight:700}.chsum .lg{font-size:12px;color:var(--muted)}.chsum .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px -1px 0}
 .tst{margin-bottom:6px}.tst .tb{display:inline-block;font-size:11.5px;font-weight:650;padding:2px 7px;border-radius:5px;background:#eef1f4;color:var(--muted)}
 .tst .tb.part{background:#e6f0fa;color:#185fa5}.tst .tb.sugg{background:#fbf3e1;color:var(--amber)}.tst .tb.decide{background:var(--coralt);color:var(--coral)}.tst .tb.done{background:var(--okt);color:var(--ok)}
 .tst .prop{display:block;margin-top:5px;font-size:14px;line-height:1.5;background:#fffaf0;border-left:3px solid var(--amber);padding:4px 7px;color:var(--ink)}
@@ -573,7 +574,7 @@ function trTable(sec,colour,open){
     return `<tr class="t-${r.type}" data-row="${esc(r.id)}"><td class="id">${esc(r.id)}<br>${esc(r.part)}${kind}</td><td class="en">${esc(r.en)}</td>${ne}<td class="pr"><div class="tst"></div><div class="mine">${prCell(r.id,P[r.id])}</div></td></tr>`;
   }).join('');
   return `<details class="trsec" data-sec="${esc(sec.id)}" data-prod="${esc(sec.product||'')}" data-ver="${esc(sec.version||'')}" ${open?'open':''}>
-   <summary style="--c:${colour}"><span class="ttl">${esc(sec.title.split(' · ').slice(-1)[0])}</span><span class="cnt">${sec.rows.length} rows · ${safe} SAFETY${chk?` · ${chk} CHECK`:''} · <b class="done">${done}</b> checked by you</span><span class="team"><span class="tbar"><i style="width:0%"></i></span><span class="tnum">Team progress loading…</span></span></summary>
+   <summary style="--c:${colour}"><span class="ttl">${esc(sec.title.split(' · ').slice(-1)[0])}</span><span class="cnt">${sec.rows.length} rows · ${safe} SAFETY${chk?` · ${chk} CHECK`:''} · <b class="done">${done}</b> checked by you on this device</span><span class="team"><span class="tbar"><b></b><i></i></span><span class="tnum">Team progress loading…</span></span></summary>
    <p class="small" style="margin:6px 0 0">${esc(trSource(sec))}</p>
    <table class="tr"><colgroup><col style="width:13%"><col style="width:31%"><col style="width:38%"><col style="width:18%"></colgroup>
    <thead><tr><th style="background:${colour}">ID</th><th style="background:${colour}">English (source)</th><th style="background:${colour}">नेपाली · Nepali (draft)</th><th style="background:${colour}">Your check</th></tr></thead><tbody>${rows}</tbody></table></details>`;
@@ -646,7 +647,7 @@ function translation(c){
     <p class="small tips">You can stop at any time; every click is saved. Your corrections go only to the review team.</p>
     <div id="whoslot">${whoHtml()}</div>
     <div class="filters"><label class="onlysafe"><input type="checkbox" id="onlysafe"> Start with SAFETY and CHECK rows (show these only)</label><label class="onlysafe"><input type="checkbox" id="hidedone" checked> Hide rows the team has already completed</label></div>
-    <p class="small" style="margin:6px 0 0"><span id="stamp"></span></p></div>`;
+    <div class="chsum" id="chsum" aria-live="polite">Team progress loading…</div><p class="small" style="margin:6px 0 0"><span id="stamp"></span></p></div>`;
   TRCH=c.key;
   return `<div class="card tr-card hidedone" data-ch="${c.key}">${head}${flow}${how}${secs.map((s,i)=>trTable(s,c.colour[0],false)).join('')}
     <p class="small">General comments on a product: use the comment box on that product's page.</p></div>`;
@@ -724,6 +725,7 @@ async function fetchStatus(ch){
     if(!r.ok) return null; const d=await r.json(); return JSON.parse(d.fields.json.stringValue);}catch(e){return null}
 }
 async function loadStatus(ch){ST[ch]=await fetchStatus(ch); applyStatus(ch);}
+let STTIMER=null; function watchStatus(ch){clearInterval(STTIMER); STTIMER=setInterval(()=>{if(document.querySelector(`.tr-card[data-ch="${ch}"]`)&&!document.hidden) loadStatus(ch); else clearInterval(STTIMER);},10*60*1000);}
 const STL={part:(o)=>`${o.n} of ${o.need} checks`,sugg:()=>'Correction proposed · needs a second reviewer',decide:()=>'Reviewers differ · for the clinical reviewer',done:(o)=>o.prop?'Done · corrected':'Done'};
 function applyStatus(ch){
   const card=document.querySelector(`.tr-card[data-ch="${ch}"]`); if(!card) return;
@@ -734,11 +736,18 @@ function applyStatus(ch){
     box.innerHTML=`<span class="tb ${o.s}">${esc(STL[o.s](o))}</span>`+(o.prop?`<span class="prop" lang="ne">${esc(o.prop)}</span>`:'')
       +(o.s==='sugg'&&!(MY[tr.dataset.row]&&MY[tr.dataset.row].v==='change')?`<button class="prb ag" type="button" data-pr="agree">✓ Agree with this correction</button>`:'');
   });
+  const tally=rows=>{const t={all:rows.length,checked:0,done:0,second:0,differ:0};rows.forEach(x=>{const st=x.dataset.st;if(st!=='open')t.checked++;if(st==='done')t.done++;else if(st==='part'||st==='sugg')t.second++;else if(st==='decide')t.differ++;});return t};
+  const pc=(n,t)=>t.all?Math.round(100*n/t.all)+'%':'0%';
   card.querySelectorAll('details.trsec').forEach(d=>{
-    const rows=[...d.querySelectorAll('tr[data-row]')], done=rows.filter(x=>x.dataset.st==='done').length, pc=rows.length?Math.round(100*done/rows.length):0;
-    d.querySelector('.tbar i').style.width=pc+'%'; d.querySelector('.tnum').textContent=S?`Team: ${done} of ${rows.length} done`:'Team progress not available yet';
+    const t=tally([...d.querySelectorAll('tr[data-row]')]);
+    d.querySelector('.tbar b').style.width=S?pc(t.checked,t):'0%'; d.querySelector('.tbar i').style.width=S?pc(t.done,t):'0%';
+    d.querySelector('.tnum').textContent=S?`Checked ${t.checked} of ${t.all} · Done ${t.done}`:'Team progress unavailable right now';
   });
-  const st=document.getElementById('stamp'); if(st) st.textContent=S&&S.updated?`Team progress updated ${new Date(S.updated).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}; it refreshes about every 5 minutes.`:'';
+  const sum=document.getElementById('chsum');
+  if(sum){const t=tally([...card.querySelectorAll('tr[data-row]')]);
+    sum.innerHTML=S?`<span><b class="k">Chapter progress</b></span><span class="tbar"><b style="width:${pc(t.checked,t)}"></b><i style="width:${pc(t.done,t)}"></i></span><span>Checked <b class="k">${t.checked}</b> of ${t.all} rows</span><span>Done <b class="k">${t.done}</b></span>${t.second?`<span>Waiting for a second reviewer: ${t.second}</span>`:''}${t.differ?`<span>Reviewers differ: ${t.differ}</span>`:''}<span class="lg"><i style="background:#a9cfe6"></i>checked at least once <i style="background:var(--ok);margin-left:10px"></i>done</span>`
+      :'Team progress is unavailable right now. Your checks are still saved; the figures return when the page refreshes.';}
+  const st=document.getElementById('stamp'); if(st) st.textContent=S&&S.updated?`Team progress updated ${new Date(S.updated).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}. "Checked" counts rows with at least one review; "Done" counts rows complete under the review rules.`:'';
 }
 const FB={pid:'mhpss-nepal-iec-review',key:'AIzaSyBN-sh64hOZeQClPi8Z8k-fXcVfBs2pxFQ'};
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -881,7 +890,7 @@ function render(){
   side(route);
   const c=S.chapters.find(x=>x.key===a);
   document.getElementById('main').innerHTML=c?chapter(c,b||'poster',o):a==='characters'?characters():overview();
-  if(c&&b==='translation') loadStatus(c.key);
+  if(c&&b==='translation'){loadStatus(c.key); watchStatus(c.key);}
   noDownloads();
   window.scrollTo(0,0);
 }
