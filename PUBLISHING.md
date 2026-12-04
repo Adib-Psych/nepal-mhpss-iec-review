@@ -53,8 +53,9 @@ On 12 November 2026, after viewing the comparison, Adib approved all three Chapt
 
    A leaflet with two sides uses `"images": [outside, inside]` and `"captions": [..., ...]` instead of `"image"`. An optional `"note"` shows a short line under the product.
 3. Do not edit `index.html` to add a product; the page reads `data/series.json`.
-4. Do not replace an approved file in place. A newer approved revision is a new entry; remove the older entry only when Adib says it is superseded.
-5. Write a checkpoint event that names the files, their SHA-256 and the commit.
+4. Do not replace an approved file in place. A newer approved revision is a new entry; remove the older entry only when Adib says it is superseded. When an entry is removed, remove its files from `assets/` in the same commit (the git history keeps them), so the site carries only what its pages use. GitHub Pages publishes sites of at most 1 GB; on 4 Dec 2026, 264 superseded files were removed and the site went from 728 MB to about 480 MB.
+5. Run `python3 tests/asset_check.py` from the repository root; it must pass (no unused or missing assets, site under 850 MB).
+6. Write a checkpoint event that names the files, their SHA-256 and the commit.
 
 ## Text on this site
 
