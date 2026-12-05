@@ -24,6 +24,8 @@ textarea{min-height:70px;resize:vertical}
 .tag.safety{background:#fbe4df;color:var(--safe)}
 .tag.check{background:#fff1d6;color:#8a5a00}
 .tag.final{background:#e2f2e6;color:var(--ok)}
+.tag.r2{background:#e3f0f5;color:#0b4f6c}
+.opt .by .ck{color:var(--safe);font-weight:600}
 .en{color:var(--muted);margin:0 0 10px}
 .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;cursor:pointer}
 .opt:hover{border-color:#8fb3c4}
@@ -44,7 +46,7 @@ textarea{min-height:70px;resize:vertical}
 <main>
 <h1>Final decision · Nepali rows where reviewers differ</h1>
 <p class="lead">After the Flood · IEC review · for the designated Nepali clinical reviewer (CMC-Nepal)</p>
-<div class="note">This page lists only the rows where the proofreaders proposed different Nepali, or where one reviewer proposed a change and another marked the current text as correct. For each row, choose the version that becomes final, or write the final Nepali yourself. Your choice closes the row on the review page. Rows already decided are shown at the end of each chapter.</div>
+<div class="note">This page lists only the rows where the proofreaders proposed different Nepali, or where one reviewer proposed a change and another marked the current text as correct. For each row, choose the version that becomes final, or write the final Nepali yourself. Your choice closes the row on the review page. Rows already decided are shown at the end of each chapter.<br><b>Round 2 (from 5 December 2026):</b> rows marked <span class="tag r2">Round 2</span> are where the corrections written on the printed posters and leaflets at the partner meeting of 1 December 2026 differ from the online review, including four Chapter 1 help-box rows decided earlier. The meeting version is shown as one of the choices. Where it is a reading of handwriting, please check it against the paper copy.</div>
 
 <div class="card" id="whocard">
   <div class="who">
@@ -63,7 +65,8 @@ const FB={pid:'mhpss-nepal-iec-review',key:'AIzaSyBN-sh64hOZeQClPi8Z8k-fXcVfBs2p
 const PROD={poster:'Poster',leaflet:'Leaflet',guide:'Health Talk Guide'};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let T=null, ST={}, ROWS={};
+let T=null, ST={}, ROWS={}, R2={rows:{}};
+const nrm=t=>String(t||'').replace(/[\s।?,]+/g,'');
 const who=LS.get('iec-final-who')||{};
 ['name','org','email'].forEach(k=>{if(who[k])document.getElementById('w-'+k).value=who[k]});
 function readWho(){
@@ -75,41 +78,53 @@ async function loadStatus(ch){
   try{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/status/${ch}?key=${FB.key}`,{cache:'no-store'});
     if(!r.ok) return null; const d=await r.json(); return JSON.parse(d.fields.json.stringValue);}catch(e){return null}
 }
-function rowCard(ch,sec,r,o){
+function rowCard(ch,sec,r,o,r2){
   const tag=r.type==='safety'?'<span class="tag safety">SAFETY</span>':r.type==='check'?'<span class="tag check">CHECK</span>':'';
-  if(o.final){
-    return `<div class="card row done"><h3>${esc(r.id)} ${tag}<span class="tag final">Final</span><span class="tag">${esc(PROD[sec.product])}</span></h3>
+  const rt=r2?'<span class="tag r2">Round 2</span>':'';
+  if(o.final&&(!r2||(o.finalAt||'')>=R2.opened)){
+    return `<div class="card row done"><h3>${esc(r.id)} ${tag}${rt}<span class="tag final">Final</span><span class="tag">${esc(PROD[sec.product])}</span></h3>
       <p class="en">${esc(r.en)}</p><div class="t" lang="ne">${esc(o.prop||r.ne)}</div>
       <p class="empty" style="font-size:13px;margin:6px 0 0">Decided by ${esc(o.finalBy||'the clinical reviewer')}${o.prop?'':' · current text kept'}</p></div>`;
   }
-  const name=`pick-${r.id}`;
+  const name=`pick-${r.id}`, seen=[];
   const okBy=(o.okBy||[]).length?` · marked correct by ${esc(o.okBy.join(', '))}`:'';
-  let opts=`<label class="opt"><input type="radio" name="${name}" value="keep"><span><span class="t" lang="ne">${esc(r.ne)}</span><span class="by">Current text${okBy}</span></span></label>`;
-  (o.alts||[]).forEach((a,i)=>{opts+=`<label class="opt"><input type="radio" name="${name}" value="alt${i}" data-text="${esc(a.t)}"><span><span class="t" lang="ne">${esc(a.t)}</span><span class="by">Proposed by ${esc((a.by||[]).join(', ')||'a reviewer')}</span></span></label>`});
-  opts+=`<label class="opt"><input type="radio" name="${name}" value="own"><span style="flex:1"><span class="by" style="margin:0 0 6px">Write the final Nepali</span><textarea lang="ne" data-own></textarea></span></label>`;
+  const opt=(val,text,by)=>{seen.push({k:nrm(text),i:seen.length});return `<label class="opt"><input type="radio" name="${name}" value="${val}"${val!=='keep'?` data-text="${esc(text)}"`:''}><span><span class="t" lang="ne">${esc(text)}</span><span class="by">${by}</span></span></label>`};
+  let parts=[opt('keep',r.ne,'Current text'+okBy)];
+  if(o.final) parts.push(opt('prev',o.prop||r.ne,'Your earlier final decision'+(o.finalAt?' ('+esc(new Date(o.finalAt).toLocaleDateString('en-GB',{day:'numeric',month:'short'}))+')':'')));
+  (o.alts||[]).forEach((a,i)=>parts.push(opt('alt'+i,a.t,'Proposed by '+esc((a.by||[]).join(', ')||'a reviewer'))));
+  if(r2){
+    const mby=esc(R2.meeting)+(r2.note?' · '+esc(r2.note):'')+(r2.confirm?' · <span class="ck">Reading of handwriting: please check against the paper copy</span>':'');
+    const same=seen.find(x=>x.k===nrm(r2.meeting));
+    if(same) parts[same.i]=parts[same.i].replace('</span></span></label>',' · same as the '+esc(R2.meeting)+' version'+(r2.confirm?' · <span class="ck">reading of handwriting: please check against the paper copy</span>':'')+'</span></span></label>');
+    else parts.push(opt('meeting',r2.meeting,mby));
+  }
+  parts.push(`<label class="opt"><input type="radio" name="${name}" value="own"><span style="flex:1"><span class="by" style="margin:0 0 6px">Write the final Nepali</span><textarea lang="ne" data-own></textarea></span></label>`);
   return `<div class="card row" data-row="${esc(r.id)}" data-ch="${ch}" data-prod="${esc(sec.product)}" data-ver="${esc(sec.version||'')}" data-file="${esc((sec.files||[]).join('; '))}">
-    <h3>${esc(r.id)} ${tag}<span class="tag">${esc(PROD[sec.product])}</span></h3>
-    <p class="en">${esc(r.en)}</p>${opts}
+    <h3>${esc(r.id)} ${tag}${rt}<span class="tag">${esc(PROD[sec.product])}</span></h3>
+    <p class="en">${esc(r.en)}</p>${parts.join('')}
     <label class="f" style="margin-top:6px">Note (optional)<input type="text" data-note maxlength="900"></label>
     <div class="bar"><button class="btn" data-save>Save as final</button><span class="msg"></span></div></div>`;
 }
 async function render(){
   const L=document.getElementById('list');
   try{T=await (await fetch('data/translation.json',{cache:'no-store'})).json();}catch(e){L.innerHTML='<p class="msg err">The text list could not be loaded. Please check your connection and reload.</p>';return}
+  try{R2=await (await fetch('data/round2.json',{cache:'no-store'})).json();}catch(e){R2={rows:{}}}
+  let failed=0;
   let html='', open=0;
   for(const ch of Object.keys(T.chapters)){
-    const st=await loadStatus(ch)||{}; ST[ch]=st; const R=st.rows||{};
+    const got=await loadStatus(ch); if(!got) failed++; const st=got||{}; ST[ch]=st; const R=st.rows||{};
     const items=[], closed=[];
     for(const sec of T.chapters[ch]) for(const r of sec.rows){
       ROWS[r.id]={ch,sec,r};
-      const o=R[r.id]; if(!o) continue;
-      if(o.final) closed.push(rowCard(ch,sec,r,o));
-      else if(o.s==='decide') items.push({safe:r.type!=='general',h:rowCard(ch,sec,r,o)});
+      const r2=R2.rows[r.id], o=R[r.id]||(r2?{n:0}:null); if(!o) continue;
+      if(o.final&&(!r2||(o.finalAt||'')>=R2.opened)) closed.push(rowCard(ch,sec,r,o,r2));
+      else if(r2||o.s==='decide') items.push({safe:r.type!=='general',h:rowCard(ch,sec,r,o,r2)});
     }
     if(!items.length&&!closed.length) continue;
     items.sort((a,b)=>(b.safe?1:0)-(a.safe?1:0)); open+=items.length;
     html+=`<h2>Chapter ${esc(ch.replace('ch',''))} · ${items.length} to decide${closed.length?` · ${closed.length} decided`:''}</h2>`+items.map(x=>x.h).join('')+closed.join('');
   }
+  if(failed===Object.keys(T.chapters).length){L.innerHTML='<p class="msg err">The review status cannot be read right now. Nothing is lost; please try again later.</p>';return}
   L.innerHTML=html||'<p class="empty">No rows need a decision at the moment.</p>';
 }
 document.addEventListener('click',async e=>{
@@ -121,6 +136,7 @@ document.addEventListener('click',async e=>{
   let verdict='choose', text='';
   if(pick.value==='keep'){verdict='keep';text=r.ne}
   else if(pick.value==='own'){verdict='own';text=card.querySelector('[data-own]').value.trim(); if(!text) return say('Please write the final Nepali.','err')}
+  else if(pick.value==='prev'&&nrm(pick.dataset.text)===nrm(r.ne)){verdict='keep';text=r.ne}
   else text=pick.dataset.text;
   const d={kind:'final',release:T.release||'',file:card.dataset.file,chapter:card.dataset.ch,product:card.dataset.prod,option:'all',version:card.dataset.ver,row:card.dataset.row,verdict,text,name:w.name,org:w.org,email:w.email,credit:'name',clientTime:new Date().toISOString()};
   const note=card.querySelector('[data-note]').value.trim(); if(note) d.note=note;
@@ -129,7 +145,7 @@ document.addEventListener('click',async e=>{
   try{
     const res=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/feedback?key=${FB.key}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields})});
     if(!res.ok) throw new Error(res.status);
-    say('Saved as final. The review page shows it within about 5 minutes.','ok');
+    say('Saved as final. The review page shows it at its next update, usually within 15 minutes.','ok');
     card.querySelectorAll('input,textarea').forEach(x=>x.disabled=true);
   }catch(err){b.disabled=false;say('Sorry, this could not be saved. Please check your connection and try again.','err')}
 });
