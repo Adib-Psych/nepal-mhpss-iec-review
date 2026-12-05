@@ -665,6 +665,7 @@ function translation(c){
 }
 function prFind(id){const c=document.querySelector('.tr-card');for(const s of T.chapters[c.dataset.ch]){const r=s.rows.find(x=>x.id===id);if(r)return{s,r,ch:c.dataset.ch}}return null}
 async function sendProof(tr,verdict){
+  if(PV){const c=tr.querySelector('td.pr');c.querySelector('.pvmsg')||c.insertAdjacentHTML('beforeend','<span class="fbmsg pvmsg" style="display:block">Preview only: nothing was sent.</span>');return}
   const id=tr.dataset.row, f=prFind(id), cell=tr.querySelector('td.pr'), form=tr.nextElementSibling?.classList.contains('prf')?tr.nextElementSibling:null;
   const w=readWho(); if(!w){document.getElementById('whoslot').scrollIntoView({behavior:'smooth',block:'center'});(form?form.querySelector('.fbmsg'):cell).insertAdjacentHTML('beforeend','<span class="fbmsg err" style="display:block">Please enter your name, organisation, email and acknowledgement choice at the top first.</span>');return}
   const d={kind:'proof',release:secRelease(f.ch,f.s)||RELEASE,file:secFiles(f.ch,f.s,f.r.part).join('; '),chapter:f.ch,product:f.s.product,option:'all',version:f.s.version,row:id,verdict:verdict==='agree'?'change':verdict,name:w.name,org:w.org,email:w.email,credit:w.credit,clientTime:new Date().toISOString()};
@@ -782,10 +783,13 @@ function mineSummary(card,R,MY){
 const FB={pid:'mhpss-nepal-iec-review',key:'AIzaSyBN-sh64hOZeQClPi8Z8k-fXcVfBs2pxFQ'};
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let WHO=LS.get('iec-reviewer'), WHODRAFT=null;
+const PV=(()=>{try{const a=new URLSearchParams(location.search).get('as');return a?a.slice(0,60):''}catch(e){return ''}})();   // read-only preview as an organisation (owner check, 5 Dec 2026)
+if(PV) WHO={name:'Preview',org:PV,email:'preview@local',credit:'none'};
 const CREDIT={name:'By my name and organisation',org:'By my organisation only',none:'Do not acknowledge me'};
 if(WHO&&!CREDIT[WHO.credit]){WHODRAFT=WHO;WHO=null}  // saved before the acknowledgement choice existed: ask once more
 const letter=x=>(x.label.match(/Option ([A-C])$/)||[])[1];
 function whoHtml(){
+  if(PV) return `<div class="whoas" style="background:#fff4e5;border-color:#f0c98a"><span><b>Preview as ${esc(PV)}.</b> This is what a reviewer from this organisation sees. Nothing you click here is sent.</span></div>`;
   if(WHO) return `<div class="whoas"><span>Reviewing as <b>${esc(WHO.name)}</b> · ${esc(WHO.org)} · ${esc(WHO.email)} · Acknowledgement: ${esc(CREDIT[WHO.credit])}</span><button type="button" data-whoedit>Change</button></div>`;
   const v=k=>esc((WHODRAFT&&WHODRAFT[k])||'');
   return `<div class="who"><label>Your name<input type="text" id="w-name" maxlength="120" autocomplete="name" required value="${v('name')}"></label><label>Organisation<input type="text" id="w-org" maxlength="160" autocomplete="organization" required value="${v('org')}"></label><label>Email<input type="email" id="w-email" maxlength="200" autocomplete="email" required value="${v('email')}"></label><label>How should we acknowledge you as a contributor?<select id="w-credit" required><option value="">Choose one</option>${Object.entries(CREDIT).map(([k,t])=>`<option value="${k}" ${WHODRAFT&&WHODRAFT.credit===k?'selected':''}>${t}</option>`).join('')}</select></label></div>`;
@@ -816,6 +820,7 @@ function readWho(){
 function splitText(t,max){const out=[];let rest=t;while(rest.length>max){let cut=rest.lastIndexOf('\n',max);if(cut<max*0.5)cut=rest.lastIndexOf(' ',max);if(cut<max*0.5)cut=max;out.push(rest.slice(0,cut).trim());rest=rest.slice(cut).trim()}if(rest)out.push(rest);return out}
 async function sendFb(kind,btn){
   const sec=document.getElementById('fb'),msg=document.getElementById('m-'+kind),say=(t,c)=>{msg.textContent=t;msg.className='fbmsg '+c};
+  if(PV) return say('Preview only: nothing was sent.','err');
   const w=readWho(); if(!w) return say('Please enter your name, organisation, a valid email and your acknowledgement choice first.','err');
   const d={kind,release:sec.dataset.tab==='guide'?'20Nov2026':RELEASE,chapter:sec.dataset.ch,product:sec.dataset.tab,name:w.name,org:w.org,email:w.email,credit:w.credit,clientTime:new Date().toISOString()};
   if(kind==='vote'){const r=sec.querySelector('input[name=poll]:checked'); if(!r) return say('Please choose one option.','err'); d.option=r.value; d.version=r.dataset.v; d.file=r.dataset.f;}

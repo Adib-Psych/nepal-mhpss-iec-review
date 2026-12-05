@@ -104,3 +104,4 @@ Adib, 22 Nov 2026, 12:51 NPT: “ganti guide di situs review ke format flip char
 - The Translation tab matches the reviewer's typed organisation to a partner, shows "N rows to check · checked K", turns on "Show only the rows assigned to my organisation" by default, and keeps everyday rows visible when the SAFETY filter is on.
 - Rows complete under the review rules are locked (no buttons). An everyday row with one proposed correction counts as done (validation standard of 5 December 2026); the database rule in proof-status.js and the sync is unchanged.
 - Test: `tests/second_check_check.py`.
+- Owner preview: add `?as=KOSHISH` (or CMC-Nepal, CWIN Nepal, NACP) before the # to see a partner's view read-only; nothing is sent.

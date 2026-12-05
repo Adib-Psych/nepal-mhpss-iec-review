@@ -60,5 +60,20 @@ with sync_playwright() as pw:
     if pg.is_checked('#onlymine'): fails.append('filter forced on with no assigned rows')
     if pg.evaluate('document.documentElement.scrollWidth>innerWidth+1'): fails.append('phone: horizontal scroll')
     pg.close(); b.close()
-print('second_check_check: ' + ('OK' if not fails else 'FAIL\n  ' + '\n  '.join(fails)))
+
+# 4. read-only preview link (?as=ORG): same view, nothing sent
+with sync_playwright() as pw:
+    b = pw.chromium.launch(); pg = b.new_page(viewport={'width': 390, 'height': 844})
+    sent = []
+    pg.on('request', lambda r: sent.append(r.url) if r.method == 'POST' else None)
+    pg.add_init_script(GATE + 'window.PREVIEW_STATUS=async()=>(%s);' % json.dumps(st))
+    pg.goto(BASE + '?as=KOSHISH#ch2/translation'); pg.wait_for_timeout(1800)
+    s = pg.inner_text('#minesum')
+    if not re.search(r'KOSHISH: %d rows to check' % len(mine), s): fails.append('preview summary: %r' % s)
+    btn = pg.query_selector('.tr-card tr.mrow:not([data-st=done]) button[data-pr=ok]')
+    if btn: btn.click(); pg.wait_for_timeout(500)
+    if sent: fails.append('preview sent a request: %s' % sent[:1])
+    if 'Preview as KOSHISH' not in pg.inner_text('#whoslot'): fails.append('preview banner missing')
+    b.close()
+print('second_check_check (preview): ' + ('OK' if not fails else 'FAIL\n  ' + '\n  '.join(fails)))
 sys.exit(1 if fails else 0)
