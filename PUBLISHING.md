@@ -105,3 +105,4 @@ Adib, 22 Nov 2026, 12:51 NPT: “ganti guide di situs review ke format flip char
 - Rows complete under the review rules are locked (no buttons). An everyday row with one proposed correction counts as done (validation standard of 5 December 2026); the database rule in proof-status.js and the sync is unchanged.
 - Test: `tests/second_check_check.py`.
 - Owner preview: add `?as=KOSHISH` (or CMC-Nepal, CWIN Nepal, NACP) before the # to see a partner's view read-only; nothing is sent.
+- If the live status cannot be read (for example the daily database read quota), the Translation tab falls back to `data/status_baseline.json`, the status locked on 5 December 2026 (1,008 done, 219 waiting for a second reviewer, 81 differ, 184 open), and says so under the chapter summary.

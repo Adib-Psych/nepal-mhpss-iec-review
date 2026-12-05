@@ -734,8 +734,9 @@ let ST={}, CASTDATA=null;
 async function fetchStatus(ch){
   if(window.PREVIEW_STATUS) return window.PREVIEW_STATUS(ch);
   try{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/status/${ch}?key=${FB.key}`);
-    if(!r.ok) return null; const d=await r.json(); return JSON.parse(d.fields.json.stringValue);}catch(e){return null}
+    if(!r.ok) return baseStatus(ch); const d=await r.json(); return JSON.parse(d.fields.json.stringValue);}catch(e){return baseStatus(ch)}
 }
+let BASE=null; async function baseStatus(ch){try{if(!BASE)BASE=await fetch('data/status_baseline.json').then(r=>r.ok?r.json():null);return BASE&&BASE[ch]||null}catch(e){return null}}
 async function loadStatus(ch){ST[ch]=await fetchStatus(ch); applyStatus(ch);}
 let STTIMER=null; function watchStatus(ch){clearInterval(STTIMER); STTIMER=setInterval(()=>{if(document.querySelector(`.tr-card[data-ch="${ch}"]`)&&!document.hidden) loadStatus(ch); else clearInterval(STTIMER);},10*60*1000);}
 const STL={part:(o)=>`${o.n} of ${o.need} checks`,sugg:()=>'Correction proposed · needs a second reviewer',decide:()=>'Reviewers differ · for the clinical reviewer',done:(o)=>o.prop?'Done · corrected':'Done'};
@@ -762,7 +763,8 @@ function applyStatus(ch){
     sum.innerHTML=S?`<span><b class="k">Chapter progress</b></span><span class="tbar"><b style="width:${pc(t.checked,t)}"></b><i style="width:${pc(t.done,t)}"></i></span><span>Checked <b class="k">${t.checked}</b> of ${t.all} rows</span><span>Done <b class="k">${t.done}</b></span>${t.second?`<span>Waiting for a second reviewer: ${t.second}</span>`:''}${t.differ?`<span>Reviewers differ: ${t.differ}</span>`:''}<span class="lg"><i style="background:#a9cfe6"></i>checked at least once <i style="background:var(--ok);margin-left:10px"></i>done</span>`
       :'Team progress is unavailable right now. Your checks are still saved; the figures return when the page refreshes.';}
   mineSummary(card,R,MY);
-  const st=document.getElementById('stamp'); if(st) st.textContent=S&&S.updated?`Team progress updated ${new Date(S.updated).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}. "Checked" counts rows with at least one review; "Done" counts rows complete under the review rules.`:'';
+  const st=document.getElementById('stamp'); if(st&&S&&S.baseline){st.textContent='Live team progress is temporarily unavailable. The page shows the status locked on 5 December 2026. Your new checks are saved and will show here when live progress returns.';return}
+  if(st) st.textContent=S&&S.updated?`Team progress updated ${new Date(S.updated).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}. "Checked" counts rows with at least one review; "Done" counts rows complete under the review rules.`:'';
 }
 function mineSummary(card,R,MY){
   const box=document.getElementById('minesum'); if(!box||!SC) return; const ch=card.dataset.ch, me=canon(WHO&&WHO.org), cb=document.getElementById('onlymine');
