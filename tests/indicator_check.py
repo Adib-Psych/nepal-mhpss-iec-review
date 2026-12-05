@@ -24,6 +24,9 @@ with sync_playwright() as pw:
     pg.goto(BASE + '#ch2/translation')
     pg.wait_for_timeout(1500)
     rows = pg.eval_on_selector_all('.tr-card tr[data-row]', 'e=>e.map(x=>x.dataset.row)')
+    safe = pg.eval_on_selector_all('.tr-card tr.t-safety[data-row]', 'e=>e.map(x=>x.dataset.row)')
+    if safe:   # 5 Dec 2026: an everyday row with one correction counts as done; use a SAFETY row here
+        rows.remove(safe[0]); rows.insert(1, safe[0])
     if len(rows) < 3:
         fails.append('translation table did not load')
     # 1. status unavailable: an explanation, not an empty bar

@@ -97,3 +97,10 @@ Adib asked that the review page carry the latest Nepali versions, posters includ
 
 Adib, 22 Nov 2026, 12:51 NPT: “ganti guide di situs review ke format flip chart per topik”. The Health Talk Guide of every chapter now shows the flip chart in the 22 November format, English and Nepali: 16 pages per topic (topic front cover; each picture for the group followed by the facilitator notes on the back of the sheet; back board with “Read before you start” inside and the series back cover outside; every page labelled “Page n of 16 · Sheet s”). The pages are taken unchanged from the checked six-chapter flip chart book of 19 November; nothing was retyped. Files: `assets/series/chN/guide-flipchart-22Nov2026*` (online copies of the master files `ChN Flip Chart A5 EN/NE - <topic> - 22Nov2026.pdf` on Luna). The 20 November per-chapter review editions stay in the repository; earlier guide feedback is kept.
 
+
+## Second check (5 to 8 December 2026)
+
+- `data/second_check.json` lists every open row and the organisation(s) assigned to it: the 219 SAFETY and CHECK rows that need a second reviewer (the chapter owner, or CMC-Nepal for Chapter 3, never the organisation that made the first check) and the 184 rows not yet checked (Chapter 1: CMC-Nepal or NACP). Built from the status locked on 5 December 2026.
+- The Translation tab matches the reviewer's typed organisation to a partner, shows "N rows to check · checked K", turns on "Show only the rows assigned to my organisation" by default, and keeps everyday rows visible when the SAFETY filter is on.
+- Rows complete under the review rules are locked (no buttons). An everyday row with one proposed correction counts as done (validation standard of 5 December 2026); the database rule in proof-status.js and the sync is unchanged.
+- Test: `tests/second_check_check.py`.

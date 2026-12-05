@@ -126,6 +126,10 @@ ol.steps .mbar{display:inline-block;width:70px;height:8px;padding:0!important;ba
 .tr-card.onlysafe tr.t-general{display:none}
 .tl .fn,.fn{font-size:12.5px;color:var(--muted,#5b6b75);font-variant-numeric:tabular-nums}.fn.ne{display:block;margin:-4px 0 6px}
 .tr-card.hidedone tr[data-st=done]{display:none}
+.scban{margin:10px 0 8px;padding:10px 14px;border-radius:8px;background:#eef5fb;border-left:5px solid #8db9e3;color:#1e4a75;font-size:14px;line-height:1.45}.scban b{color:#163c60}
+.minesum{margin:10px 0 4px;padding:10px 14px;border-radius:8px;background:#f4f8fc;border:1px solid #d6e4f0;font-size:14px;line-height:1.45}.minesum.done{background:#e8f4ec;border-color:#bcdcc7}.minesum .mbar{display:block;height:8px;border-radius:4px;background:#e1e8ef;margin:6px 0 4px;overflow:hidden}.minesum .mbar b{display:block;height:100%;background:#7fbf95}.minesum a{color:#1f5f99}
+.tr-card.onlymine tr[data-row]:not(.mrow){display:none}.tr-card.onlymine.onlysafe tr.t-general.mrow{display:table-row}.tr-card.hidedone.onlymine tr.mrow[data-st=done]{display:none}.tr-card.onlymine details.trsec.nomine{display:none}.tr-card.onlymine.hidedone details.trsec.mineclear{display:none}
+.prst.lock{display:inline-block;color:#2f6b48;font-weight:600;font-size:13px}.tb.mine-tag{background:#dcebf7;color:#1e4a75;margin-left:4px}
 details.trsec summary .team{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex:1 1 220px;justify-content:flex-end}
 .tbar{position:relative;display:inline-block;width:120px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.tbar b{position:absolute;left:0;top:0;bottom:0;width:0;background:#a9cfe6}.tbar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ok)}
 .chsum{margin:10px 0 2px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#f6fafc;font-size:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}.chsum .tbar{width:180px;height:10px}.chsum b.k{font-weight:700}.chsum .lg{font-size:12px;color:var(--muted)}.chsum .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px -1px 0}
@@ -564,6 +568,11 @@ function secRelease(chKey,sec){const c=S.chapters.find(x=>x.key===chKey);const p
 const REL_TXT=id=>{const m=/^(\d{2})([A-Z][a-z]{2})(\d{4})$/.exec(id||'');return m?`${+m[1]} ${{Nov:'November',Dec:'December'}[m[2]]||m[2]} ${m[3]}`:id};
 function trSource(sec){const ch=TRCH||document.querySelector('.tr-card')?.dataset.ch,f=secFiles(ch,sec);const nr=secRelease(ch,sec);return `Release ${RELEASE_TXT}${nr?` (Nepali text: ${REL_TXT(nr)})`:''}. English text exactly as in the approved files; Nepali AI-assisted draft developed under human direction${nr?', with the first native-review corrections (rows marked in green)':''}, language and MHPSS review pending. Nepali file${f.length>1?'s':''}: ${f.join(', ')}.`}
 let TRCH='';
+let SC=null; const MINEAUTO={};
+function canon(o){o=String(o||'').toLowerCase();if(/cmc|mental health and counselling/.test(o))return 'CMC-Nepal';if(/koshish/.test(o))return 'KOSHISH';if(/nacp|clinical psychologist/.test(o))return 'NACP';if(/cwin/.test(o))return 'CWIN Nepal';return ''}
+function scRows(ch,org){if(!SC||!T||!T.chapters[ch])return [];const ids=T.chapters[ch].flatMap(s=>s.rows.map(r=>r.id));return ids.filter(id=>SC.rows[id]&&(!org||SC.rows[id].org.includes(org)))}
+function scOrgs(ch){const o=new Set();scRows(ch).forEach(id=>SC.rows[id].org.forEach(x=>o.add(x)));return [...o]}
+function effSt(o,tr){if(!o)return 'open';if(o.s==='sugg'&&tr&&tr.classList.contains('t-general'))return 'done';return o.s}
 function trTable(sec,colour,open){
   const P=myChecks();
   const safe=sec.rows.filter(r=>r.type==='safety').length, chk=sec.rows.filter(r=>r.type==='check').length, done=sec.rows.filter(r=>P[r.id]).length;
@@ -615,6 +624,7 @@ function translation(c){
   const secs=(T&&T.chapters[c.key])||[];
   const head=`<div class="tr-head"><div><span class="status wait">Nepali drafts · proofreading open</span><h3 style="font-size:22px;margin:12px 0 4px">Translation & proofreading · Chapter ${c.n}</h3>
     <p class="prpartner" style="margin:8px 0 6px;padding:8px 12px;border-radius:8px;background:#e3f0f5;color:#0b4f6c;font-weight:600">You are checking <u>Chapter ${c.n}</u>. Proofreading partner for this chapter: ${PARTNER[c.key]||'to be confirmed'}. If your organisation was asked to check another chapter, open that chapter first.</p>
+    ${SC?`<div class="scban"><b>${esc(SC.phase.name)} · 5 to 8 December 2026.</b> The first round of proofreading is closed and its results are locked. Each partner organisation now has a fixed list of rows: the SAFETY and CHECK rows that need a second reviewer from another organisation${scRows(c.key).some(id=>SC.rows[id].task==='first')?', and the rows not yet checked':''}. Completed rows are locked and need no further checks.${scOrgs(c.key).length?` <br>Rows in this chapter are assigned to: <b>${scOrgs(c.key).map(esc).join(', ')}</b>.`:''}</div>`:''}
     <p style="margin:0">Every English and Nepali text of this chapter's approved poster, leaflet and Health Talk Guide, row by row.</p></div></div>`;
   if(!secs.length) return `<div class="card">${head}<div class="placeholder" style="margin-top:16px"><h3>No approved product yet</h3><p>The translation appears here once a product of this chapter is approved.</p></div></div>`;
   const flow=`<div class="tstrip"><span class="tl">How the Nepali was made</span><ol>
@@ -646,7 +656,8 @@ function translation(c){
     </details>
     <p class="small tips">You can stop at any time; every click is saved. Your corrections go only to the review team.</p>
     <div id="whoslot">${whoHtml()}</div>
-    <div class="filters"><label class="onlysafe"><input type="checkbox" id="onlysafe"> Start with SAFETY and CHECK rows (show these only)</label><label class="onlysafe"><input type="checkbox" id="hidedone" checked> Hide rows the team has already completed</label></div>
+    <div class="minesum" id="minesum" aria-live="polite" ${SC?'':'hidden'}></div>
+    <div class="filters">${SC?'<label class="onlysafe"><input type="checkbox" id="onlymine"> Show only the rows assigned to my organisation</label>':''}<label class="onlysafe"><input type="checkbox" id="onlysafe"> Start with SAFETY and CHECK rows (show these only)</label><label class="onlysafe"><input type="checkbox" id="hidedone" checked> Hide rows the team has already completed</label></div>
     <div class="chsum" id="chsum" aria-live="polite">Team progress loading…</div><p class="small" style="margin:6px 0 0"><span id="stamp"></span></p></div>`;
   TRCH=c.key;
   return `<div class="card tr-card hidedone" data-ch="${c.key}">${head}${flow}${how}${secs.map((s,i)=>trTable(s,c.colour[0],false)).join('')}
@@ -687,7 +698,7 @@ document.addEventListener('click',e=>{
   else if(a==='redo'){tr.querySelector('td.pr .mine').innerHTML=prCell(tr.dataset.row,null)}
   else if(a==='agree') sendProof(tr,'agree');
 });
-document.addEventListener('change',e=>{if(e.target.id==='hidedone'){document.querySelector('.tr-card').classList.toggle('hidedone',e.target.checked);return}if(e.target.id==='onlysafe'){document.querySelector('.tr-card').classList.toggle('onlysafe',e.target.checked);if(e.target.checked)document.querySelectorAll('.tr-card details').forEach(d=>d.open=true)}});
+document.addEventListener('change',e=>{if(e.target.id==='onlymine'){const c=document.querySelector('.tr-card');c.classList.toggle('onlymine',e.target.checked);MINEAUTO[c.dataset.ch]='user';if(e.target.checked)c.querySelectorAll('details.trsec:not(.nomine)').forEach(d=>d.open=true);return}if(e.target.id==='hidedone'){document.querySelector('.tr-card').classList.toggle('hidedone',e.target.checked);return}if(e.target.id==='onlysafe'){document.querySelector('.tr-card').classList.toggle('onlysafe',e.target.checked);if(e.target.checked)document.querySelectorAll('.tr-card details').forEach(d=>d.open=true)}});
 
 function myKey(){return 'iec-proof|'+((WHO&&WHO.email)||'').trim().toLowerCase()}
 function myChecks(){return LS.get(myKey())||{}}
@@ -731,10 +742,12 @@ function applyStatus(ch){
   const card=document.querySelector(`.tr-card[data-ch="${ch}"]`); if(!card) return;
   const S=ST[ch], R=(S&&S.rows)||{}, MY=myChecks();
   card.querySelectorAll('tr[data-row]').forEach(tr=>{
-    const o=R[tr.dataset.row], box=tr.querySelector('.tst'); tr.dataset.st=o?o.s:'open';
+    const o=R[tr.dataset.row], box=tr.querySelector('.tst'), es=effSt(o,tr); tr.dataset.st=es;
+    const a=SC&&SC.rows[tr.dataset.row], me=canon(WHO&&WHO.org); tr.classList.toggle('mrow',!!(a&&me&&a.org.includes(me)));
     if(!o){box.innerHTML=S?'<span class="tb open">Not yet checked</span>':'';return}
-    box.innerHTML=`<span class="tb ${o.s}">${esc(STL[o.s](o))}</span>`+(o.prop?`<span class="prop" lang="ne">${esc(o.prop)}</span>`:'')
-      +(o.s==='sugg'&&!(MY[tr.dataset.row]&&MY[tr.dataset.row].v==='change')?`<button class="prb ag" type="button" data-pr="agree">✓ Agree with this correction</button>`:'');
+    box.innerHTML=`<span class="tb ${es}">${esc(STL[es](o))}</span>`+(o.prop?`<span class="prop" lang="ne">${esc(o.prop)}</span>`:'')
+      +(es==='sugg'&&!(MY[tr.dataset.row]&&MY[tr.dataset.row].v==='change')?`<button class="prb ag" type="button" data-pr="agree">✓ Agree with this correction</button>`:'');
+    if(es==='done'&&SC){const m=tr.querySelector('.mine'), y=MY[tr.dataset.row]; if(m) m.innerHTML=(y?`<span class="prst ${y.v}">${y.v==='ok'?'✓ Your check: Correct':'✎ Your correction'}</span><br>`:'')+'<span class="prst lock">Completed · locked</span>';}
   });
   const tally=rows=>{const t={all:rows.length,checked:0,done:0,second:0,differ:0};rows.forEach(x=>{const st=x.dataset.st;if(st!=='open')t.checked++;if(st==='done')t.done++;else if(st==='part'||st==='sugg')t.second++;else if(st==='decide')t.differ++;});return t};
   const pc=(n,t)=>t.all?Math.round(100*n/t.all)+'%':'0%';
@@ -747,7 +760,24 @@ function applyStatus(ch){
   if(sum){const t=tally([...card.querySelectorAll('tr[data-row]')]);
     sum.innerHTML=S?`<span><b class="k">Chapter progress</b></span><span class="tbar"><b style="width:${pc(t.checked,t)}"></b><i style="width:${pc(t.done,t)}"></i></span><span>Checked <b class="k">${t.checked}</b> of ${t.all} rows</span><span>Done <b class="k">${t.done}</b></span>${t.second?`<span>Waiting for a second reviewer: ${t.second}</span>`:''}${t.differ?`<span>Reviewers differ: ${t.differ}</span>`:''}<span class="lg"><i style="background:#a9cfe6"></i>checked at least once <i style="background:var(--ok);margin-left:10px"></i>done</span>`
       :'Team progress is unavailable right now. Your checks are still saved; the figures return when the page refreshes.';}
+  mineSummary(card,R,MY);
   const st=document.getElementById('stamp'); if(st) st.textContent=S&&S.updated?`Team progress updated ${new Date(S.updated).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}. "Checked" counts rows with at least one review; "Done" counts rows complete under the review rules.`:'';
+}
+function mineSummary(card,R,MY){
+  const box=document.getElementById('minesum'); if(!box||!SC) return; const ch=card.dataset.ch, me=canon(WHO&&WHO.org), cb=document.getElementById('onlymine');
+  card.querySelectorAll('details.trsec').forEach(d=>{d.classList.toggle('nomine',!d.querySelector('tr.mrow'));d.classList.toggle('mineclear',!!d.querySelector('tr.mrow')&&!d.querySelector('tr.mrow:not([data-st=done])'))});
+  const other=me?['ch1','ch2','ch3','ch4','ch5','ch6'].filter(k=>k!==ch&&scRows(k,me).length).map(k=>`<a href="#${k}/translation">Chapter ${k.slice(2)}</a> (${scRows(k,me).length} rows)`):[];
+  const otherTxt=other.length?` Your organisation also has rows in ${other.join(', ')}.`:'';
+  if(!WHO){box.className='minesum';box.innerHTML='Enter your details above to see the rows assigned to your organisation.';return}
+  if(!me){box.className='minesum';box.innerHTML=`We could not match <b>${esc(WHO.org)}</b> to a partner organisation in this check. Rows in this chapter are assigned to ${scOrgs(ch).map(esc).join(', ')||'no organisation'}. If you belong to one of them, click Change above and write its name.`;return}
+  const ids=scRows(ch,me);
+  if(!ids.length){box.className='minesum';box.innerHTML=`<b>${esc(me)}</b> has no rows to check in this chapter.${otherTxt}`;if(cb&&MINEAUTO[ch]!=='user'){cb.checked=false;card.classList.remove('onlymine')}return}
+  const okd=id=>{const tr=card.querySelector(`tr[data-row="${CSS.escape(id)}"]`),es=tr?tr.dataset.st:'open',o=R[id];return es==='done'||es==='decide'||!!MY[id]||!!(o&&o.n>=o.need)};
+  const n=ids.length, k=ids.filter(okd).length, all=k>=n;
+  if(cb&&MINEAUTO[ch]!=='user'&&!MINEAUTO[ch]){cb.checked=true;card.classList.add('onlymine');MINEAUTO[ch]='auto';card.querySelectorAll('details.trsec:not(.nomine)').forEach(d=>d.open=true)}
+  box.className='minesum'+(all?' done':'');
+  box.innerHTML=all?`<b>All ${n} rows assigned to ${esc(me)} in this chapter are checked. Thank you.</b>${otherTxt}<br><span class="small">Checks made on another device appear here within about 15 minutes.</span>`
+    :`<b>${esc(me)}: ${n} rows to check in this chapter.</b> Checked ${k} · still to check ${n-k}.<span class="mbar"><b style="width:${Math.round(100*k/n)}%"></b></span>${otherTxt} <span class="small">Checks made on another device appear here within about 15 minutes.</span>`;
 }
 const FB={pid:'mhpss-nepal-iec-review',key:'AIzaSyBN-sh64hOZeQClPi8Z8k-fXcVfBs2pxFQ'};
 const LS={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -907,8 +937,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-gate]');if
   try{localStorage.setItem('iec-entry',JSON.stringify(GATE_V))}catch(e){}
   document.documentElement.classList.add('entered');scrollTo(0,0);
   if(k==='proof'&&!/translation$/.test(location.hash))location.hash='#ch1/translation';});
-Promise.all([fetch('data/series.json').then(r=>r.json()),fetch('data/translation.json').then(r=>r.json()).catch(()=>null),fetch('data/cast.json').then(r=>r.json()).catch(()=>null)])
- .then(([s,t,k])=>{S=s;T=t;CASTDATA=k;if(s.release){RELEASE=s.release.id;RELEASE_TXT=s.release.label}s.chapters.forEach(c=>['poster','leaflet'].forEach(k=>(c[k]||[]).forEach(p=>{if(p.ne&&p.ne.release)[p.ne.pdf,p.ne.print].forEach(h=>{if(h)REL_BY_FILE[h]=p.ne.release})})));addEventListener('hashchange',render);render();})
+Promise.all([fetch('data/series.json').then(r=>r.json()),fetch('data/translation.json').then(r=>r.json()).catch(()=>null),fetch('data/cast.json').then(r=>r.json()).catch(()=>null),fetch('data/second_check.json').then(r=>r.json()).catch(()=>null)])
+ .then(([s,t,k,sc])=>{S=s;T=t;CASTDATA=k;SC=sc;if(s.release){RELEASE=s.release.id;RELEASE_TXT=s.release.label}s.chapters.forEach(c=>['poster','leaflet'].forEach(k=>(c[k]||[]).forEach(p=>{if(p.ne&&p.ne.release)[p.ne.pdf,p.ne.print].forEach(h=>{if(h)REL_BY_FILE[h]=p.ne.release})})));addEventListener('hashchange',render);render();})
  .catch(()=>{document.getElementById('main').innerHTML='<div class="placeholder"><h3>The page could not load its content.</h3><p>Please refresh, or open it from the published address.</p></div>'});
 const dlg=document.getElementById('dlg'),$=id=>document.getElementById(id);
 let G=[],gi=0;

@@ -1,0 +1,2607 @@
+{
+"phase": {
+"name": "Second check",
+"opened": "2026-12-05",
+"due": "2026-12-08",
+"baseline": "Status locked on 5 December 2026 (entries up to 4 December, 16:40 Nepal time)"
+},
+"rows": {
+"C1G-001": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-002": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-003": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-004": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-005": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-006": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-007": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-008": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-009": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-010": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-011": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-012": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-013": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-014": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-015": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-016": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-017": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-018": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-019": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-020": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-021": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-022": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-023": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-024": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-025": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-026": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-027": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-028": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-029": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-030": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-031": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-032": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-033": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-034": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-035": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-036": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-037": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-038": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-039": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-040": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-041": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-042": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-043": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-044": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-045": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-046": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-047": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-048": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-049": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-050": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-051": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-052": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-053": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-054": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-055": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-056": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-057": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-058": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-059": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-060": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-061": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-062": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-063": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-064": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-065": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-066": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-067": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-068": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-069": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-070": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-071": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-072": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-073": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-074": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-075": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-076": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-077": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-078": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-079": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-080": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-081": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-082": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-083": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-084": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-085": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-086": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-087": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-088": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-089": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-090": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-091": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-092": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-093": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-094": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-095": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-096": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-097": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-098": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-099": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-100": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-101": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-102": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-103": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-104": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-105": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-106": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-108": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-109": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-110": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-111": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-112": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-113": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-114": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-115": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-116": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-117": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-118": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-119": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-120": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-121": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-122": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-123": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-124": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-125": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-126": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-127": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-128": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-129": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-130": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-131": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-132": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-133": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-134": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-135": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-136": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-137": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-138": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-139": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-140": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-141": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-142": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-143": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-144": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-145": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-146": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-147": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1G-148": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-149": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-150": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-151": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-152": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-153": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-154": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-155": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-156": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-157": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-158": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-159": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-160": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-161": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-162": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-163": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-164": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-165": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-166": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-167": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-168": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-169": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-170": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-171": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-172": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-173": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-174": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-175": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-176": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-177": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1G-178": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-09": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-11": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-12": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-13": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-14": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-15": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-16": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-17": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-18": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-19": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-21": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-22": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-25": {
+"org": [
+"NACP"
+],
+"task": "second"
+},
+"C1L-27": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1L-28": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-29": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-31": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-32": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-33": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-34": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-35": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-38": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C1L-40": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-41": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-42": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-43": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-44": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C1L-45": {
+"org": [
+"CMC-Nepal",
+"NACP"
+],
+"task": "first"
+},
+"C2G-049": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-050": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-051": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-052": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-053": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-054": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-055": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-056": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-057": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-058": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-065": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-079": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-081": {
+"org": [
+"KOSHISH"
+],
+"task": "first"
+},
+"C2G-090": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-112": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-118": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-119": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-130": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-134": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C2G-151": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C3G-005": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-018": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-019": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-049": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-050": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-051": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-052": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-053": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-054": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-055": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-056": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-057": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-058": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-065": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-084": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-088": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-092": {
+"org": [
+"NACP"
+],
+"task": "first"
+},
+"C3G-114": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-115": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-134": {
+"org": [
+"NACP"
+],
+"task": "first"
+},
+"C3G-140": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-142": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-143": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-145": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-146": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-148": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-149": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-151": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-152": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-154": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-155": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-156": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3G-159": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3L-01": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3L-03": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3L-23": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3L-29": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3L-30": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3L-31": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3L-32": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3L-33": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3L-34": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3P-01": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3P-18": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3P-19": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3P-20": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C3P-21": {
+"org": [
+"CMC-Nepal"
+],
+"task": "second"
+},
+"C4G-005": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-018": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-019": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-049": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-050": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-051": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-052": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-053": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-054": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-055": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-056": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-057": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-058": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-059": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-060": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-067": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-087": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-107": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-113": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-114": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-117": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-121": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-139": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-140": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-142": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-143": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-145": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-146": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-148": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-149": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-151": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-152": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-153": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-156": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4G-188": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4L-15": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4L-16": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4L-20": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4L-21": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4L-23": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4L-33": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4L-34": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4L-35": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4L-36": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4P-16": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4P-17": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4P-18": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C4P-19": {
+"org": [
+"CWIN Nepal"
+],
+"task": "second"
+},
+"C5G-005": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-018": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-019": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-048": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-049": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-050": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-051": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-052": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-053": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-054": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-055": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-056": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-057": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-064": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-080": {
+"org": [
+"KOSHISH"
+],
+"task": "first"
+},
+"C5G-086": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-113": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-114": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-139": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-140": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-142": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-143": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-145": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-146": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-148": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-149": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-150": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5G-153": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5L-05": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5L-14": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5L-19": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5L-24": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5L-25": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5L-26": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5L-27": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5L-34": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5L-35": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5P-15": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5P-16": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5P-17": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C5P-18": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-005": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-018": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-019": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-046": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-047": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-048": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-049": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-050": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-051": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-052": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-053": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-054": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-055": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-061": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-067": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-081": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-105": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-106": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-134": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-135": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-138": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-140": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-141": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-143": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-145": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-146": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-147": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-150": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6G-185": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6L-18": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6L-19": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6L-20": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6L-23": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6L-27": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6L-29": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6L-30": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6L-31": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6L-32": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6P-12": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6P-13": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6P-14": {
+"org": [
+"KOSHISH"
+],
+"task": "second"
+},
+"C6P-15": {
+"org": [
+"KOSHISH"
+],
+"task": "first"
+}
+}
+}
