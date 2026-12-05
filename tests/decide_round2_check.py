@@ -55,4 +55,17 @@ with sync_playwright() as pw:
 for f in fails:
     print('FAIL', f)
 print('decide round 2 check: ' + ('OK' if not fails else '%d failure(s)' % len(fails)))
+
+# 5 Dec 2026: live status unreadable (429) -> page falls back to the locked status, rows still listed
+from playwright.sync_api import sync_playwright as _spw
+with _spw() as _pw:
+    _b = _pw.chromium.launch(); _pg = _b.new_page()
+    _pg.route('**/firestore.googleapis.com/**', lambda r: r.fulfill(status=429, body='{}'))
+    _pg.goto(BASE + 'decide.html'); _pg.wait_for_timeout(3000)
+    _t = _pg.inner_text('body')
+    _ok = 'as they stood on 5 December 2026' in _t and 'cannot be read right now' not in _t
+    _b.close()
+print('decide fallback check: ' + ('OK' if _ok else 'FAIL'))
+if not _ok: sys.exit(1)
+
 sys.exit(1 if fails else 0)

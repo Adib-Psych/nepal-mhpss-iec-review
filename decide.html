@@ -76,8 +76,10 @@ function readWho(){
 }
 async function loadStatus(ch){
   try{const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FB.pid}/databases/(default)/documents/status/${ch}?key=${FB.key}`,{cache:'no-store'});
-    if(!r.ok) return null; const d=await r.json(); return JSON.parse(d.fields.json.stringValue);}catch(e){return null}
+    if(!r.ok) return baseStatus(ch); const d=await r.json(); return JSON.parse(d.fields.json.stringValue);}catch(e){return baseStatus(ch)}
 }
+const BASEMSG='<p class="msg" style="background:#eef5fb;border-left:4px solid #8db9e3;padding:8px 12px">Live status is temporarily unavailable, so this page shows the rows as they stood on 5 December 2026. Your decisions are saved as usual. A decision you made after 5 December may show here as open until live status returns; you do not need to decide it again.</p>';
+let BASE=null; async function baseStatus(ch){try{if(!BASE)BASE=await fetch('data/status_baseline.json').then(r=>r.ok?r.json():null);return BASE&&BASE[ch]||null}catch(e){return null}}
 function rowCard(ch,sec,r,o,r2){
   const tag=r.type==='safety'?'<span class="tag safety">SAFETY</span>':r.type==='check'?'<span class="tag check">CHECK</span>':'';
   const rt=r2?'<span class="tag r2">Round 2</span>':'';
@@ -126,6 +128,7 @@ async function render(){
   }
   if(failed===Object.keys(T.chapters).length){L.innerHTML='<p class="msg err">The review status cannot be read right now. Nothing is lost; please try again later.</p>';return}
   L.innerHTML=html||'<p class="empty">No rows need a decision at the moment.</p>';
+  if(Object.values(ST).some(x=>x&&x.baseline)) L.insertAdjacentHTML('afterbegin',BASEMSG);
 }
 document.addEventListener('click',async e=>{
   const b=e.target.closest('[data-save]'); if(!b) return;
