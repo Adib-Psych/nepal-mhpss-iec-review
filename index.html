@@ -572,6 +572,13 @@ let SC=null; const MINEAUTO={};
 function canon(o){o=String(o||'').toLowerCase();if(/cmc|mental health and counselling/.test(o))return 'CMC-Nepal';if(/koshish/.test(o))return 'KOSHISH';if(/nacp|clinical psychologist/.test(o))return 'NACP';if(/cwin/.test(o))return 'CWIN Nepal';return ''}
 function scRows(ch,org){if(!SC||!T||!T.chapters[ch])return [];const ids=T.chapters[ch].flatMap(s=>s.rows.map(r=>r.id));return ids.filter(id=>SC.rows[id]&&(!org||SC.rows[id].org.includes(org)))}
 function scOrgs(ch){const o=new Set();scRows(ch).forEach(id=>SC.rows[id].org.forEach(x=>o.add(x)));return [...o]}
+function scClosed(){return !!(SC&&SC.phase.closes&&Date.now()>Date.parse(SC.phase.closes))}
+function rowLock(id,es){ // null = this reviewer may check the row; otherwise the reason it is locked (5 Dec 2026)
+  if(!SC) return null; if(es==='done') return 'Completed · locked';
+  if(scClosed()) return 'The second check closed on 8 December 2026';
+  const a=SC.rows[id]; if(!a) return es==='decide'?'Reviewers differ · with the clinical reviewer':'Locked on 5 December 2026';
+  const me=canon(WHO&&WHO.org); if(!WHO) return null; if(!me||!a.org.includes(me)) return 'Assigned to '+a.org.join(' or ');
+  return null}
 function effSt(o,tr){if(!o)return 'open';if(o.s==='sugg'&&tr&&tr.classList.contains('t-general'))return 'done';return o.s}
 function trTable(sec,colour,open){
   const P=myChecks();
@@ -624,7 +631,7 @@ function translation(c){
   const secs=(T&&T.chapters[c.key])||[];
   const head=`<div class="tr-head"><div><span class="status wait">Nepali drafts · proofreading open</span><h3 style="font-size:22px;margin:12px 0 4px">Translation & proofreading · Chapter ${c.n}</h3>
     <p class="prpartner" style="margin:8px 0 6px;padding:8px 12px;border-radius:8px;background:#e3f0f5;color:#0b4f6c;font-weight:600">You are checking <u>Chapter ${c.n}</u>. Proofreading partner for this chapter: ${PARTNER[c.key]||'to be confirmed'}. If your organisation was asked to check another chapter, open that chapter first.</p>
-    ${SC?`<div class="scban"><b>${esc(SC.phase.name)} · 5 to 8 December 2026.</b> The first round of proofreading is closed and its results are locked. Each partner organisation now has a fixed list of rows: the SAFETY and CHECK rows that need a second reviewer from another organisation${scRows(c.key).some(id=>SC.rows[id].task==='first')?', and the rows not yet checked':''}. Completed rows are locked and need no further checks.${scOrgs(c.key).length?` <br>Rows in this chapter are assigned to: <b>${scOrgs(c.key).map(esc).join(', ')}</b>.`:''}</div>`:''}
+    ${SC?`<div class="scban"><b>${esc(SC.phase.name)} · 5 to 8 December 2026.</b> The first round of proofreading is closed and its results are locked. Each partner organisation now has a fixed list of rows: the SAFETY and CHECK rows that need a second reviewer from another organisation${scRows(c.key).some(id=>SC.rows[id].task==='first')?', and the rows not yet checked':''}. Only these rows can be checked; every other row is locked. Rows on which reviewers differ go to the clinical reviewer. The check closes on Tuesday 8 December 2026.${scOrgs(c.key).length?` <br>Rows in this chapter are assigned to: <b>${scOrgs(c.key).map(esc).join(', ')}</b>.`:''}</div>`:''}
     <p style="margin:0">Every English and Nepali text of this chapter's approved poster, leaflet and Health Talk Guide, row by row.</p></div></div>`;
   if(!secs.length) return `<div class="card">${head}<div class="placeholder" style="margin-top:16px"><h3>No approved product yet</h3><p>The translation appears here once a product of this chapter is approved.</p></div></div>`;
   const flow=`<div class="tstrip"><span class="tl">How the Nepali was made</span><ol>
@@ -665,6 +672,7 @@ function translation(c){
 }
 function prFind(id){const c=document.querySelector('.tr-card');for(const s of T.chapters[c.dataset.ch]){const r=s.rows.find(x=>x.id===id);if(r)return{s,r,ch:c.dataset.ch}}return null}
 async function sendProof(tr,verdict){
+  if(SC){const lk=rowLock(tr.dataset.row,tr.dataset.st);if(lk&&WHO){const c=tr.querySelector('td.pr');c.insertAdjacentHTML('beforeend',`<span class="fbmsg err" style="display:block">This row is locked: ${esc(lk)}.</span>`);return}}
   if(PV){const c=tr.querySelector('td.pr');c.querySelector('.pvmsg')||c.insertAdjacentHTML('beforeend','<span class="fbmsg pvmsg" style="display:block">Preview only: nothing was sent.</span>');return}
   const id=tr.dataset.row, f=prFind(id), cell=tr.querySelector('td.pr'), form=tr.nextElementSibling?.classList.contains('prf')?tr.nextElementSibling:null;
   const w=readWho(); if(!w){document.getElementById('whoslot').scrollIntoView({behavior:'smooth',block:'center'});(form?form.querySelector('.fbmsg'):cell).insertAdjacentHTML('beforeend','<span class="fbmsg err" style="display:block">Please enter your name, organisation, email and acknowledgement choice at the top first.</span>');return}
@@ -746,10 +754,12 @@ function applyStatus(ch){
   card.querySelectorAll('tr[data-row]').forEach(tr=>{
     const o=R[tr.dataset.row], box=tr.querySelector('.tst'), es=effSt(o,tr); tr.dataset.st=es;
     const a=SC&&SC.rows[tr.dataset.row], me=canon(WHO&&WHO.org); tr.classList.toggle('mrow',!!(a&&me&&a.org.includes(me)));
+    const lk=rowLock(tr.dataset.row,es), mc=tr.querySelector('.mine');
+    if(SC&&mc){const y=MY[tr.dataset.row];if(lk){mc.innerHTML=(y?`<span class="prst ${y.v}">${y.v==='ok'?'✓ Your check: Correct':'✎ Your correction'}</span><br>`:'')+`<span class="prst lock">${esc(lk)}</span>`;}else if(!mc.querySelector('button')&&!y){mc.innerHTML=prCell(tr.dataset.row,null)}}
     if(!o){box.innerHTML=S?'<span class="tb open">Not yet checked</span>':'';return}
     box.innerHTML=`<span class="tb ${es}">${esc(STL[es](o))}</span>`+(o.prop?`<span class="prop" lang="ne">${esc(o.prop)}</span>`:'')
-      +(es==='sugg'&&!(MY[tr.dataset.row]&&MY[tr.dataset.row].v==='change')?`<button class="prb ag" type="button" data-pr="agree">✓ Agree with this correction</button>`:'');
-    if(es==='done'&&SC){const m=tr.querySelector('.mine'), y=MY[tr.dataset.row]; if(m) m.innerHTML=(y?`<span class="prst ${y.v}">${y.v==='ok'?'✓ Your check: Correct':'✎ Your correction'}</span><br>`:'')+'<span class="prst lock">Completed · locked</span>';}
+      +(es==='sugg'&&!lk&&!(MY[tr.dataset.row]&&MY[tr.dataset.row].v==='change')?`<button class="prb ag" type="button" data-pr="agree">✓ Agree with this correction</button>`:'');
+
   });
   const tally=rows=>{const t={all:rows.length,checked:0,done:0,second:0,differ:0};rows.forEach(x=>{const st=x.dataset.st;if(st!=='open')t.checked++;if(st==='done')t.done++;else if(st==='part'||st==='sugg')t.second++;else if(st==='decide')t.differ++;});return t};
   const pc=(n,t)=>t.all?Math.round(100*n/t.all)+'%':'0%';
@@ -803,6 +813,7 @@ function fbBlock(c,tab,list){
      <div class="pollopts" role="radiogroup" aria-label="Preferred option">${opts.map(x=>`<label><input type="radio" name="poll" value="${letter(x)}" data-v="${esc(x.version)}" data-f="${esc(relFiles([x]).join('; '))}" ${voted===letter(x)?'checked':''}>${esc(x.label)}</label>`).join('')}</div>
      <button class="btn primary" type="button" data-send="vote">Submit my choice</button><div class="fbmsg ${voted?'ok':''}" id="m-vote" role="status">${voted?`Your current choice: Option ${voted}.`:''}</div></div>`:'';
   const about=opts.length>1?`<label class="f" style="margin-bottom:10px">About<select id="c-about"><option value="all">All options / general</option>${opts.map(x=>`<option value="${letter(x)}">${esc(x.label)}</option>`).join('')}</select></label>`:'';
+  if(SC) return `<section class="fb" id="fb" data-ch="${c.key}" data-tab="${tab}"><div style="border-top:1px solid var(--line);padding-top:18px"><h3>Feedback · ${esc(name)}, Chapter ${c.n}</h3><p class="scban" style="margin-top:8px">Comments and poster choices closed on 5 December 2026, when the review results were locked. Thank you to everyone who contributed. The remaining work is the second check of the Nepali text on the <a href="#${c.key}/translation">Translation tab</a>.</p></div></section>`;
   return `<section class="fb" id="fb" data-ch="${c.key}" data-tab="${tab}" data-ver="${esc(list.map(x=>x.version).join(' / '))}" data-files="${esc(relFiles(list).join('; '))}"><div style="border-top:1px solid var(--line);padding-top:18px">
     <h3>Your feedback · ${esc(name)}, Chapter ${c.n}</h3>
     <span class="cap">Your details and feedback go only to the review team. They are not shown on this page.</span>
